@@ -1506,17 +1506,29 @@ addEventListener('keydown',e=>{if(!enApp()&&/^Arrow(Left|Right)$/.test(e.key))e.
 
 // direcciones: cada pantalla tiene la suya, con #/ porque GitHub Pages no reescribe rutas
 const RUTA=(()=>{
-  const TITULO=document.title,meses=M.map(m=>m.n.toLowerCase());let viva=false,anotado=false,agrega=false;
+  const TITULO=document.title,meses=M.map(m=>m.n.toLowerCase());let viva=false,anotado=false,agrega=false,yendo=false,abiertas=[];
+  // cada diálogo abierto suma una entrada, así «atrás» lo cierra antes de cambiar de pantalla. La de la cuenta se trata aparte
+  const DIALOGOS=[...document.querySelectorAll('dialog:not(#acc)')],nivel=()=>history.state?.c||[];
+  const capas=()=>{abiertas=[...abiertas.filter(d=>d.open),...DIALOGOS.filter(d=>d.open&&!abiertas.includes(d))];return abiertas.map(d=>d.id)};
   history.scrollRestoration='manual';
   // null si la dirección no existe
   const lee=h=>{if(h===''||h==='#'||h==='#/')return{};const[,m,r,...mas]=h.split('/'),k=meses.indexOf(m);if(h[1]!=='/'||k<0||mas.length)return null;
     const p=r===undefined?-1:r==='resumen'?DIAS(k):/^[1-9]\d?$/.test(r)&&r<=DIAS(k)?r-1:null;return p===null?null:{k,p}};
   const pantalla=()=>{if(!enApp())return['#/',TITULO];const{k,p}=st,m=meses[k];
     return p<0?[`#/${m}`,`${M[k].n} · ${TITULO}`]:p===DIAS(k)?[`#/${m}/resumen`,`Resumen de ${m} · ${TITULO}`]:[`#/${m}/${p+1}`,`${p+1} de ${m} · ${TITULO}`]};
-  const escribe=()=>{anotado=false;const[u,t]=pantalla();document.title=t;if(location.hash!==u)history[agrega?'pushState':'replaceState'](null,'',u);agrega=false};
+  // deja el historial como la pantalla: una entrada por lugar y, encima, una por cada diálogo
+  const escribe=()=>{anotado=false;if(yendo)return;const[u,t]=pantalla(),hay=nivel(),va=capas();let j=0;while(j<hay.length&&j<va.length&&hay[j]===va[j])j++;
+    document.title=t;
+    if(hay.length>j){yendo=true;history.go(j-hay.length);return}
+    if(!j&&location.hash!==u)history[agrega?'pushState':'replaceState']({c:[]},'',u);
+    for(let i=j;i<va.length;i++)history.pushState({c:va.slice(0,i+1)},'',u);
+    agrega=false};
   const anota=()=>{if(viva&&!anotado){anotado=true;queueMicrotask(escribe)}};
   const aplica=()=>{const r=lee(location.hash);if(!r||r.k===undefined){if(enApp())volverInicio()}else if(!enApp())entrar(r.k,r.p);else if(r.k!==st.k||r.p!==st.p){mpanel(false);panel(false);rpanel(false);ir(r.k,r.p)}agrega=false;anota()};
-  addEventListener('popstate',aplica);
+  addEventListener('popstate',()=>{if(yendo){yendo=false;anota();return}
+    const c=nivel();capas();for(const d of[...abiertas].reverse())if(!c.includes(d.id)&&d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();
+    if(c.length)anota();else aplica()});
+  const mira=new MutationObserver(anota);DIALOGOS.forEach(d=>mira.observe(d,{attributeFilter:['open']}));
   return{anota,
     // antes de ir a un día, un mes o una pantalla: queda en el historial. Sin esto, la entrada se reemplaza
     elige(){agrega=true;anota()},

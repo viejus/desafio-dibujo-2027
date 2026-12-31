@@ -1,4 +1,6 @@
+from datetime import datetime
 import pytest
+from conftest import FOTO
 
 TITULO = 'Desafío de dibujo 2027'
 
@@ -75,3 +77,56 @@ def test_rueda_reemplaza_y_elegir_mes_agrega(abre):
     assert donde(d) != '#/enero/5' and g.evaluate('history.length') == n
     g.click('#mesb'); g.click('#est button[data-k="2"]'); g.wait_for_timeout(600)
     assert donde(d).startswith('#/marzo/') and g.evaluate('history.length') == n + 1
+
+
+def abiertos(d):
+    return d.g.evaluate("[...document.querySelectorAll('dialog[open]')].map(x=>x.id)")
+
+
+def test_atras_cierra_el_dialogo_antes_de_cambiar_de_pagina(abre):
+    d = abre(); g = d.g
+    d.pagina(2)
+    g.click('#ops button:nth-child(1)'); g.wait_for_timeout(300)
+    g.set_input_files('#file', FOTO); g.wait_for_selector('#enc[open]'); g.wait_for_timeout(200)
+    assert atras(d) == '#/enero/2' and abiertos(d) == [] and d.en_cuaderno()
+    g.set_input_files('#file', FOTO); g.wait_for_selector('#enc[open]'); g.click('#eok'); g.wait_for_timeout(900)
+    assert abiertos(d) == ['hec']
+    assert atras(d) == '#/enero/2' and abiertos(d) == []
+    g.click('#ver'); g.wait_for_timeout(300)
+    assert abiertos(d) == ['visor']
+    assert atras(d) == '#/enero/2' and abiertos(d) == []
+    assert atras(d).startswith('#/enero/') and d.en_cuaderno()
+    assert atras(d) == '#/' and not d.en_cuaderno()
+
+
+def test_cerrar_un_dialogo_no_deja_entradas(abre):
+    d = abre(); g = d.g
+    d.pagina(2)
+    g.click('#ops button:nth-child(1)'); g.wait_for_timeout(300)
+    for cierra in ('#encx', None):
+        g.set_input_files('#file', FOTO); g.wait_for_selector('#enc[open]'); g.wait_for_timeout(200)
+        g.click(cierra) if cierra else g.keyboard.press('Escape')
+        g.wait_for_timeout(300)
+    assert atras(d).startswith('#/enero/') and d.en_cuaderno()
+    assert atras(d) == '#/' and not d.en_cuaderno()
+
+
+def test_timer_con_direcciones(abre):
+    d = abre(hora=datetime(2027, 1, 5, 17)); g = d.g
+    corre = lambda ms=800: (g.clock.run_for(ms), g.wait_for_timeout(200))
+    g.click('#entra'); corre(1500)
+    pagina = g.evaluate('location.hash')
+    g.click('#ops button:nth-child(1)'); corre()
+    g.click('#cron [data-m="10"]'); corre()
+    g.go_back(); corre()
+    assert abiertos(d) == [] and g.evaluate('location.hash') == pagina and g.is_visible('#crov'), 'sigue andando'
+    g.click('#crov'); corre()
+    g.reload(); corre(1200)
+    assert abiertos(d) == ['tmr'] and g.evaluate('location.hash') == pagina
+    g.go_back(); corre()
+    assert abiertos(d) == [] and g.evaluate('location.hash') == pagina and d.en_cuaderno()
+    # un link a otra página con el timer en marcha: gana el timer, y «atrás» llega al link
+    g.goto(g.url.split('#')[0] + '#/marzo/3'); g.reload(); corre(1200)
+    assert abiertos(d) == ['tmr'] and g.evaluate('location.hash') == pagina
+    g.go_back(); corre(); g.go_back(); corre()
+    assert g.evaluate('location.hash') == '#/marzo/3'
