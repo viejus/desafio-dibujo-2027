@@ -1,10 +1,11 @@
 """Levanta la app y un Supabase falso en puertos libres. Nunca toca el proyecto real."""
-import http.server, os, pathlib, re, threading
+import http.server, os, pathlib, re, secrets, threading
 import pytest
 from playwright.sync_api import sync_playwright
 import supabase_falso as falso
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+INTERNO = '@cuentas.viejus.github.io'
 FOTO = str(RAIZ / 'tests' / 'foto.jpg')
 
 
@@ -114,15 +115,28 @@ class Disp:
           [(i+1)+(b.classList.contains('con')?(b.style.backgroundImage.includes('blob')?'F':'?'):'')])""")
 
     def cuenta(self, usuario, clave, crear=False):
-        """Crea o entra. Devuelve el código de recuperación, si se mostró."""
-        g, v, x = self.g, 'crear' if crear else 'entrar', 'cr' if crear else 'en'
+        """Crea o entra. Con «usuario» sin arroba, crea una cuenta vieja (con código) y lo devuelve."""
+        g = self.g
         self.inicio()
+        if crear and '@' not in usuario:
+            usuario = usuario.lower()
+            if usuario + INTERNO in falso.B.us:
+                raise AssertionError('ese usuario ya existe')
+            h = secrets.token_hex(16)
+            falso.B.us[usuario + INTERNO] = (clave, f'{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}')
+            crear = False
         g.click('#ba-c' if crear else '#ba-e')
-        g.fill(f'#{x}-u', usuario)
-        g.fill(f'#{x}-c', clave)
-        g.click(f'[data-v={v}] .ir')
+        g.fill('#cr-u' if crear else '#en-u', usuario)
+        g.fill('#cr-c' if crear else '#en-c', clave)
+        g.click(f"[data-v={'crear' if crear else 'entrar'}] .ir")
+        if crear:
+            self.escribe_el_mail(usuario)
         g.wait_for_timeout(1200)
-        return self.codigo()
+
+    def escribe_el_mail(self, email):
+        self.g.wait_for_selector('#ma-k:visible')
+        self.g.fill('#ma-k', falso.B.otp[email.lower()])
+        self.g.click('[data-v=mail] .ir')
 
     def codigo(self):
         g = self.g

@@ -165,12 +165,13 @@ def test_historial_de_la_cuenta(abre):
 
 def test_el_codigo_no_tiene_direccion_ni_se_pierde(abre):
     d = abre(); g = d.g
-    g.click('#ba-c'); g.fill('#cr-u', 'ana'); g.fill('#cr-c', 'una-clave-larga'); g.click('[data-v=crear] .ir')
+    d.cuenta('ana', 'una-clave-larga', crear=True)
+    g.click('#ba-u'); g.click('[data-ir=nuevo]'); g.fill('#nu-a', 'una-clave-larga'); g.click('[data-v=nuevo] .ir')
     g.wait_for_selector('#co-k:visible'); g.wait_for_timeout(300)
     assert donde(d) == '#/'
     codigo = g.inner_text('#co-k')
     assert atras(d) == '#/' and g.inner_text('#co-k') == codigo
-    d.codigo()
+    d.codigo(); g.click('#accx'); g.wait_for_timeout(300)
     assert donde(d) == '#/' and abiertos(d) == []
     # con sesión, cada pantalla de la cuenta tiene la suya y cambiar la contraseña no deja entradas
     g.click('#ba-u'); g.wait_for_timeout(300)

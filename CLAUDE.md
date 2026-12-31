@@ -55,7 +55,7 @@ Una fila por página en `public.paginas`: `clave` es `mes*31+día`, o `b0` a `b1
 - En el repo solo van la URL y la clave `sb_publishable_…`, públicas por diseño. Nunca la `service_role`, una `sb_secret_…` ni la contraseña de la base.
 - Toda tabla nueva lleva RLS y se prueba con dos usuarios. Después de cada migración, corré los advisors.
 - Cambios en la base: migración nueva en `supabase/migrations/`, nunca editar una aplicada. Nada que borre datos sin que lo pida una persona.
-- No hay mail. Las cuentas son `usuario@cuentas.viejus.github.io`, que no recibe nada; se recuperan con un código del que solo se guarda la huella.
+- Las cuentas nuevas son con email: Supabase manda un código (SMTP propio) para confirmarlas y recuperarlas. Las viejas son `usuario@cuentas.viejus.github.io`, que no recibe nada; se recuperan con un código del que solo se guarda la huella, o agregan un email.
 - No mires fotos ni progreso de otras cuentas. Para diagnosticar alcanza con conteos y registros.
 
 ## Textos y diseño

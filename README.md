@@ -4,7 +4,7 @@ Doce cuadernos, uno por mes. Un dibujo por día.
 
 **https://viejus.github.io/desafio-dibujo-2027/**
 
-Cada página trae siete ideas, una por categoría. Elegís una, dibujás en papel o digital y subís la foto. El progreso y las fotos quedan en el navegador de cada persona. Quien quiera puede crear una cuenta (usuario y contraseña, sin mail) para tenerlos en varios dispositivos: se guardan en Supabase, con permisos para que cada cuenta vea solo lo suyo. La dirección y la clave `sb_publishable_` que aparecen en `index.html` son públicas por diseño.
+Cada página trae siete ideas, una por categoría. Elegís una, dibujás en papel o digital y subís la foto. El progreso y las fotos quedan en el navegador de cada persona. Quien quiera puede crear una cuenta (email y contraseña) para tenerlos en varios dispositivos: se guardan en Supabase, con permisos para que cada cuenta vea solo lo suyo. La dirección y la clave `sb_publishable_` que aparecen en `index.html` son públicas por diseño.
 
 ## Publicarlo
 

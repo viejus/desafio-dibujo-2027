@@ -1,8 +1,15 @@
 # Pendientes
 
-## 1. Recuperar la contraseña con email
+## 1. Cuentas con email: configurar, probar y publicar
 
-Pedido del dueño: anotar el código es un punto flojo; quiere crear la cuenta con email. Primero revisar el recupero actual y proponer, sin cambiar nada antes de que lo apruebe. El correo incluido en Supabase solo llega a miembros de la organización (ver `decisiones.md`): hace falta un SMTP externo, y algunos piden dominio propio. Sin verificar todavía.
+El código está en la rama y pasa las pruebas contra el Supabase falso. **No va a `main` hasta completar esto**: sin la configuración, crear cuenta deja de andar.
+
+- [ ] SMTP en Supabase (Gmail propio de la app, `smtp.gmail.com`, puerto 465). La contraseña de aplicación va solo ahí
+- [ ] Plantillas "Reset password" y "Change email address" con `{{ .Token }}` en el texto
+- [ ] "Confirm email" prendido, "Secure email change" apagado
+- [ ] Desplegar la función `cuenta` (versión 3, sirve también para la app publicada)
+- [ ] Probar contra el servidor real. Sin verificar: que el código de recuperación confirme una cuenta recién creada
+- [ ] No probar "Agregar email" con una cuenta que se use: después la app publicada no la deja entrar hasta que salga esta versión
 
 ## 2. Días futuros cerrados
 

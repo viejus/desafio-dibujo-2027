@@ -13,7 +13,7 @@ Lo que ya se probó con el dueño del proyecto. Si vas a proponer algo de esta l
 - **Hover que mueve los cuadernos del inicio**: resalta, no mueve.
 - **Reglas de técnica**: papel o digital, con lo que cada uno quiera.
 - **Pomodoro completo**: solo un timer de 10, 20 o 30 minutos, sin ciclos ni estadísticas.
-- **Código por mail para entrar**: el correo incluido en Supabase solo llega a miembros de la organización. Por eso, usuario y contraseña con código de recuperación.
+- **Código por mail para entrar**: el correo incluido en Supabase solo llega a miembros de la organización. Por eso, usuario y contraseña con código de recuperación. **Cambió:** anotar el código resultó un punto flojo; las cuentas nuevas son con email y SMTP propio, y el código llega por mail para recuperar.
 - **Textos con onda** ("lo hacemos juntos" y parecidos).
 
 ## Decidido

@@ -1,5 +1,5 @@
-// Cuentas con usuario y contraseña, sin mail. Como no hay mail, se recuperan con un código que se muestra una vez.
-// "crear" y "recuperar" son públicas; el resto exige la sesión de esa cuenta, que se verifica acá abajo.
+// Cuentas nuevas con email: Supabase manda los códigos. Las viejas, con usuario, se recuperan con un código que se muestra una vez.
+// "alta", "crear" y "recuperar" son públicas; el resto exige la sesión de esa cuenta, que se verifica acá abajo.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const URL_ = Deno.env.get('SUPABASE_URL')!;
@@ -16,6 +16,7 @@ const res = (d: unknown, status = 200) =>
 
 const correo = (u: string) => `${u}@cuentas.viejus.github.io`;
 const usuarioOk = (u: string) => /^[a-z0-9][a-z0-9._-]{1,18}[a-z0-9]$/.test(u) && !/[._-]{2}/.test(u);
+const emailOk = (e: string) => e.length <= 100 && /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e) && !e.endsWith('@cuentas.viejus.github.io');
 const claveOk = (c: string) => c.length >= 8 && new TextEncoder().encode(c).length <= 72;
 
 // 16 caracteres sin los que se confunden (0, O, 1, I): 80 bits al azar
@@ -59,7 +60,7 @@ const cambia = async (id: string, clave: string) => {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-  if (req.method !== 'POST') return res({ servicio: 'cuenta', version: 2 });
+  if (req.method !== 'POST') return res({ servicio: 'cuenta', version: 3 });
   try {
     const c = await req.json();
     const u = String(c.usuario ?? ''), clave = String(c.clave ?? '');
@@ -84,6 +85,19 @@ Deno.serve(async (req) => {
         console.error('sin código', (e as Error)?.message);
         return res({ ok: true });
       }
+    }
+
+    // cuenta con email: se crea sin confirmar y sin contraseña que alguien conozca. La persona la elige
+    // recién después de escribir el código que le llega. Responde igual si el email ya existía.
+    if (c.accion === 'alta') {
+      const email = String(c.email ?? '').trim().toLowerCase();
+      if (!emailOk(email)) return res({ error: 'email' }, 400);
+      const { data: hay, error: e0 } = await admin.rpc('alta_permitida');
+      if (e0) throw e0;
+      if (!hay) return res({ error: 'tope' }, 429);
+      const { error } = await admin.auth.admin.createUser({ email, password: codigoNuevo() + codigoNuevo(), email_confirm: false });
+      if (error && error.code !== 'email_exists' && error.code !== 'user_already_exists') throw error;
+      return res({ ok: true });
     }
 
     if (c.accion === 'recuperar') {
