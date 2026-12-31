@@ -1,0 +1,62 @@
+"""Imita lo que la app usa de Supabase: cuentas, tabla donde gana la edición más nueva y fotos por carpeta."""
+import http.server,json,re,threading,time,secrets
+class M:
+  def __init__(s):s.us={};s.tk={};s.rt={};s.pg={};s.ft={};s.caido=False;s.cod={};s.log=[]
+B=M()
+class H(http.server.BaseHTTPRequestHandler):
+  protocol_version='HTTP/1.1'
+  def log_message(s,*a):pass
+  def r(s,c,d=None,raw=None,ct='application/json'):
+    b=raw if raw is not None else json.dumps(d).encode();s.send_response(c)
+    for k,v in(('Access-Control-Allow-Origin','*'),('Access-Control-Allow-Headers','*,authorization,apikey,content-type'),('Access-Control-Allow-Methods','*,DELETE'),('Content-Type',ct),('Content-Length',str(len(b)))):s.send_header(k,v)
+    s.end_headers();s.wfile.write(b)
+  def do_OPTIONS(s):s.r(200,{})
+  def ses(s,u):
+    a,r=secrets.token_hex(8),secrets.token_hex(8);B.tk[a]=u;B.rt[r]=u;s.r(200,{'access_token':a,'refresh_token':r,'expires_in':3600,'user':{'id':B.us[u][1],'email':u,'user_metadata':{'usuario':u.split('@')[0]}}})
+  def go(s):
+    n=int(s.headers.get('Content-Length')or 0);b=s.rfile.read(n);p=s.path;B.log.append((s.command,p.split('?')[0][:40]));m=s.command
+    if B.caido:return s.r(503,{})
+    if not s.headers.get('apikey'):return s.r(401,{})
+    J=lambda:json.loads(b)
+    if p=='/functions/v1/cuenta':
+      d=J();E=lambda n:n+'@cuentas.viejus.github.io'
+      nc=lambda e:B.cod.__setitem__(e,secrets.token_hex(8).upper()) or '-'.join(re.findall('.{4}',B.cod[e]))
+      if d['accion']=='crear':
+        e=E(d['usuario'])
+        if e in B.us:return s.r(409,{'error':'existe'})
+        h=secrets.token_hex(16);B.us[e]=(d['clave'],f'{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}');return s.r(200,{'ok':True,'codigo':nc(e)})
+      if d['accion']=='recuperar':
+        e=E(d['usuario'])
+        if e not in B.us or B.cod.get(e)!=d['codigo']:return s.r(400,{'error':'codigo'})
+        B.us[e]=(d['clave'],B.us[e][1]);B.tk={k:v for k,v in B.tk.items() if v!=e};B.rt={k:v for k,v in B.rt.items() if v!=e};return s.r(200,{'ok':True,'codigo':nc(e)})
+      u=B.tk.get((s.headers.get('Authorization')or'')[7:])
+      if u not in B.us:return s.r(401,{'error':'sesion'})
+      if d['actual']!=B.us[u][0]:return s.r(400,{'error':'actual'})
+      if d['accion']=='codigo':return s.r(200,{'ok':True,'codigo':nc(u)})
+      if d['accion']=='cambiar':
+        B.us[u]=(d['clave'],B.us[u][1]);B.tk={k:v for k,v in B.tk.items() if v!=u};B.rt={k:v for k,v in B.rt.items() if v!=u};return s.r(200,{'ok':True})
+      i=B.us[u][1];B.pg.pop(i,0);B.ft={k:v for k,v in B.ft.items() if not k.startswith(i)};del B.us[u];return s.r(200,{'ok':True})
+    if 'grant_type=password' in p:
+      d=J();return s.ses(d['email']) if B.us.get(d['email'],(0,))[0]==d['password'] else s.r(400,{'error_code':'invalid_credentials'})
+    if 'grant_type=refresh' in p:
+      u=B.rt.pop(J()['refresh_token'],None);return s.ses(u) if u in B.us else s.r(400,{})
+    u=B.tk.get((s.headers.get('Authorization')or'')[7:])
+    if u not in B.us:return s.r(401,{})
+    i=B.us[u][1];T=B.pg.setdefault(i,{})
+    if p.startswith('/auth/v1/logout'):return s.r(200,{})
+    if p.startswith('/rest/v1/paginas'):return s.r(200,[{'clave':k,'v':v,'act':a} for k,(v,a) in T.items()])
+    if p=='/rest/v1/rpc/guardar':
+      for c in J()['cambios']:
+        if c['clave'] not in T or c['act']>T[c['clave']][1]:T[c['clave']]=(c['v'],c['act'])
+      return s.r(200,None)
+    if m=='DELETE':
+      for x in J()['prefixes']:assert x.startswith(i);B.ft.pop(x,0)
+      return s.r(200,[])
+    x=p.split('/fotos/')[1];assert x.startswith(i)
+    if m=='POST':
+      assert re.fullmatch(r'[0-9a-f-]{36}/foto-[0-9]{13}-[a-z0-9]{1,8}\.jpg',x),x
+      if x in B.ft:return s.r(400,{'statusCode':'409','error':'Duplicate'})
+      B.ft[x]=b;return s.r(200,{'Key':x})
+    return s.r(200,raw=B.ft[x],ct='image/jpeg') if x in B.ft else s.r(400,{'statusCode':'404'})
+  do_GET=do_POST=do_DELETE=go
+

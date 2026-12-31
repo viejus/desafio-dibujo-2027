@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.DS_Store
+.env*
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json

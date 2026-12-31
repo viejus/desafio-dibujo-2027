@@ -1,0 +1,161 @@
+"""Levanta la app y un Supabase falso en puertos libres. Nunca toca el proyecto real."""
+import http.server, os, pathlib, re, threading
+import pytest
+from playwright.sync_api import sync_playwright
+import supabase_falso as falso
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+FOTO = str(RAIZ / 'tests' / 'foto.jpg')
+
+
+def sirve(clase):
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), clase)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, f'http://localhost:{s.server_port}'
+
+
+@pytest.fixture(scope='session')
+def url():
+    s1, api = sirve(falso.H)
+
+    class App(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **k):
+            super().__init__(*a, directory=str(RAIZ), **k)
+
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            if self.path.split('?')[0].split('#')[0] != '/':
+                return super().do_GET()
+            html, n = re.subn(r'https://[a-z]{20}\.supabase\.co', api, (RAIZ / 'index.html').read_text())
+            assert n, 'no encontré la dirección de Supabase para reemplazarla'
+            b = html.encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Length', str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+
+    s2, app = sirve(App)
+    yield app + '/'
+    s1.shutdown(); s2.shutdown()
+
+
+@pytest.fixture(scope='session')
+def navegador():
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def servidor():
+    falso.B.__init__()
+    return falso.B
+
+
+class Disp:
+    """Un dispositivo: contexto propio, así cada uno tiene su almacenamiento."""
+
+    def __init__(self, nav, url, ancho=1280, alto=800, hora=None, tactil=False, quieto=True, oscuro=False):
+        self.ctx = nav.new_context(viewport={'width': ancho, 'height': alto}, service_workers='block', has_touch=tactil,
+                                   is_mobile=tactil, color_scheme='dark' if oscuro else 'light',
+                                   reduced_motion='reduce' if quieto else 'no-preference')
+        self.g = g = self.ctx.new_page()
+        self.errores = []
+        g.on('pageerror', lambda e: self.errores.append(str(e)))
+        if hora:
+            g.clock.install(time=hora)
+        g.goto(url)
+        if hora:
+            g.clock.run_for(800)
+        g.wait_for_function("document.querySelector('#pags button') && !document.querySelector('#ops button')?.disabled")
+
+    def en_cuaderno(self):
+        return self.g.evaluate("document.documentElement.classList.contains('app')")
+
+    def inicio(self):
+        if self.en_cuaderno():
+            self.g.click('#casa')
+            self.g.wait_for_timeout(200)
+
+    def pagina(self, n):
+        if not self.en_cuaderno():
+            self.g.click('#entra')
+            self.g.wait_for_timeout(300)
+        self.g.click(f'#pags button:nth-child({n})')
+        self.g.wait_for_timeout(300)
+
+    def cierra_festejo(self):
+        if self.g.evaluate("document.querySelector('#hec').open"):
+            self.g.click('#heco')
+            self.g.wait_for_timeout(350)
+
+    def dibuja(self, n, categoria=1, foto=None):
+        self.pagina(n)
+        self.g.click(f'#ops button:nth-child({categoria})')
+        self.g.wait_for_timeout(300)
+        if foto:
+            self.g.set_input_files('#file', foto)
+            self.g.wait_for_selector('#enc[open]')
+            self.g.click('#eok')
+        else:
+            self.g.click('#mnu')
+            self.g.wait_for_timeout(200)
+            self.g.click('#listo')
+        self.g.wait_for_timeout(700)
+        self.cierra_festejo()
+
+    def hechas(self):
+        """Páginas hechas del mes: '3' marcada, '3F' con foto a la vista, '3?' con foto que falta bajar."""
+        return self.g.evaluate("""[...document.querySelectorAll('#pags button:not([hidden])')].flatMap((b,i)=>!b.classList.contains('ok')?[]:
+          [(i+1)+(b.classList.contains('con')?(b.style.backgroundImage.includes('blob')?'F':'?'):'')])""")
+
+    def cuenta(self, usuario, clave, crear=False):
+        """Crea o entra. Devuelve el código de recuperación, si se mostró."""
+        g, v, x = self.g, 'crear' if crear else 'entrar', 'cr' if crear else 'en'
+        self.inicio()
+        g.click('#ba-c' if crear else '#ba-e')
+        g.fill(f'#{x}-u', usuario)
+        g.fill(f'#{x}-c', clave)
+        g.click(f'[data-v={v}] .ir')
+        g.wait_for_timeout(1200)
+        return self.codigo()
+
+    def codigo(self):
+        g = self.g
+        if not g.is_visible('#co-k'):
+            return None
+        k = g.inner_text('#co-k')
+        g.check('#co-o')
+        g.click('[data-v=codigo] .ir')
+        g.wait_for_timeout(300)
+        return k
+
+    def error(self):
+        return self.g.evaluate("[...acc.querySelectorAll('form:not([hidden]) :is(.err,.ale)')].map(e=>e.textContent).filter(Boolean).join(' / ')")
+
+    def aviso(self):
+        return self.g.evaluate("tos.hidden?'':tos.textContent")
+
+    def sincroniza(self):
+        self.g.evaluate("dispatchEvent(new Event('online'))")
+        self.g.wait_for_timeout(1300)
+
+
+@pytest.fixture
+def abre(navegador, url, servidor):
+    L = []
+
+    def f(**k):
+        d = Disp(navegador, url, **k)
+        L.append(d)
+        return d
+
+    yield f
+    errores = [e for d in L for e in d.errores]
+    for d in L:
+        d.ctx.close()
+    assert not errores, errores
