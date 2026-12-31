@@ -932,7 +932,7 @@ function draw(){
   D.forEach((_,i)=>{const c=porTema(i);{const b=$('est').children[i].children[2];b.style.visibility=count(i)?'':'hidden';barra(b,c,DIAS(i))}if(i===k)barra($('bmes'),c,DIAS(i))});
   const T=ten();$('total').textContent=`${T} de 365 dibujos`;
   [...$('est').children].forEach((b,i)=>{const c=count(i);const F=Object.values(D[i].done).filter(e=>e.photo).sort((a,z)=>z.at-a.at)[0],U=F?(fotos[F.photo]||''):'';const ca=b.firstChild,es=`${c} de ${DIAS(i)}`;const li=c===DIAS(i);b.className=(i===k?'on ':'')+(li?'lista':'');ca.classList.toggle('lista',li);b.ariaCurrent=i===k?'true':null;ca.classList.toggle('foto',!!U);ca.style.backgroundImage=U?`url("${U}")`:'';b.children[1].textContent=li?'Completado':es;b.ariaLabel=`${M[i].n}, ${es} dibujos${li?', completado':''}`});
-  tapar(k,p);portada();cuenta();cronFila();document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
+  tapar(k,p);portada();cuenta();cronFila();RUTA.anota();document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
   const ok=/^https:\/\//.test(d.board);$('tabt').textContent=$('tabb').ariaLabel=$('tabb').title=`Tablero de ${m.n.toLowerCase()}`;$('tabb').classList.toggle('si',ok);if(d.board!==st.tv){if($('tab').value===(st.tv||''))$('tab').value=d.board;st.tv=d.board}if(ok)$('atab').href=d.board;campo();
 }
 function ir(k,p,top){st.sure=false;st.dejada=null;st.quitado=null;limpiar();$('menu').hidden=true;$('mnu').setAttribute('aria-expanded',false);st.nav=true;const ch=k!==st.k;st.k=k;st.p=p;if(ch){$('tab').value=st.tv=D[k].board;$('tabn').textContent=''}say('');draw();if(top)$('hoy').scrollIntoView({block:'start'})}
@@ -1387,7 +1387,7 @@ function portada(){if(enApp())return;verCopia();galeria();ideasHoy();panelHoy();
   [...$('libs').children].forEach((b,k)=>{const m=$('est').children[k].firstChild,c=b.firstChild,n=count(k),de=DIAS(k),li=n===de;c.style.backgroundImage=m.style.backgroundImage;c.classList.toggle('foto',m.classList.contains('foto'));c.classList.toggle('lista',li);barra(b.children[1],[n],de);b.children[2].textContent=li?'Completado':`${n} de ${de}`;b.ariaLabel=`${M[k].n}, ${n} de ${de} dibujos${li?', completado':''}`})}
 function entrar(k,p){document.documentElement.classList.add('app');st.sure=false;const D2=dos()&&!quieto()&&p>=0;if(!D2){ir(k,p);dock.elige(k)}scrollTo(0,0);
   if(!quieto())$('hoy').animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});if(D2)voltea(k,p,false,true,180);else if(!quieto())abrir(giro(k),200);$('casa').focus({preventScroll:true});$('casa').blur()}
-function volverInicio(){panel(false);rpanel(false);mpanel(false);menu(false);limpiar();document.documentElement.classList.remove('app');portada();scrollTo(0,0);$('entra').focus({preventScroll:true});if(!quieto())$('ini').animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'})}
+function volverInicio(){panel(false);rpanel(false);mpanel(false);menu(false);limpiar();document.documentElement.classList.remove('app');portada();RUTA.anota();scrollTo(0,0);$('entra').focus({preventScroll:true});if(!quieto())$('ini').animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'})}
 $('entra').onclick=()=>entrar(...destino());
 $('irlib').onclick=()=>$('bib').scrollIntoView({behavior:quieto()?'instant':'smooth'});
 $('libs').onclick=e=>{const b=e.target.closest('button');if(b){const k=+b.dataset.k,h=hoyP();entrar(k,h&&h[0]===k?h[1]:libre(k))}};
@@ -1504,6 +1504,23 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)cuenta()})
 // en el inicio las flechas no pasan páginas escondidas
 addEventListener('keydown',e=>{if(!enApp()&&/^Arrow(Left|Right)$/.test(e.key))e.stopImmediatePropagation()},true);
 
+// direcciones: cada pantalla tiene la suya, con #/ porque GitHub Pages no reescribe rutas
+const RUTA=(()=>{
+  const TITULO=document.title,meses=M.map(m=>m.n.toLowerCase());let viva=false,anotado=false;
+  // null si la dirección no existe
+  const lee=h=>{if(h===''||h==='#'||h==='#/')return{};const[,m,r,...mas]=h.split('/'),k=meses.indexOf(m);if(h[1]!=='/'||k<0||mas.length)return null;
+    const p=r===undefined?-1:r==='resumen'?DIAS(k):/^[1-9]\d?$/.test(r)&&r<=DIAS(k)?r-1:null;return p===null?null:{k,p}};
+  const pantalla=()=>{if(!enApp())return['#/',TITULO];const{k,p}=st,m=meses[k];
+    return p<0?[`#/${m}`,`${M[k].n} · ${TITULO}`]:p===DIAS(k)?[`#/${m}/resumen`,`Resumen de ${m} · ${TITULO}`]:[`#/${m}/${p+1}`,`${p+1} de ${m} · ${TITULO}`]};
+  const escribe=()=>{anotado=false;const[u,t]=pantalla();document.title=t;if(location.hash!==u)history.replaceState(null,'',u)};
+  const anota=()=>{if(viva&&!anotado){anotado=true;queueMicrotask(escribe)}};
+  const aplica=()=>{const r=lee(location.hash);if(!r||r.k===undefined){if(enApp())volverInicio()}else if(!enApp())entrar(r.k,r.p);else if(r.k!==st.k||r.p!==st.p){mpanel(false);panel(false);rpanel(false);ir(r.k,r.p)}anota()};
+  addEventListener('popstate',aplica);
+  return{anota,
+    // lo que hay que dibujar al abrir, según la dirección
+    abre(){const r=lee(location.hash);return r&&r.k!==undefined?{...r,app:true}:null},
+    arranca(){viva=true;escribe()}}})();
+
 async function boot(s){
   if(s&&Number.isInteger(s.k)){st.k=s.k;st.p=s.p;if(s.app)document.documentElement.classList.add('app');$('tab').value=s.tab||''}
   const kept=st.k!==null;if(!kept){st.k=hoyK();st.p=0}
@@ -1518,9 +1535,9 @@ async function boot(s){
       pon:async(i,b)=>{const f=await b.arrayBuffer();await op('readwrite',o=>o.put(f,i));fotos[i]=URL.createObjectURL(b)},
       delete:async i=>{await op('readwrite',o=>o.delete(i));if(fotos[i])URL.revokeObjectURL(fotos[i]);delete fotos[i]}};
     navigator.storage?.persist?.().catch(()=>{});
-    ready=true;if(!kept&&!st.nav){st.k=hoyK();st.p=libre(st.k)}if(!$('tab').value)$('tab').value=D[st.k].board;draw();crVuelve();NU.arranca()}
-  catch(e){mem=ready=true;assets=null;draw();say('Este navegador no deja guardar el progreso. Las ideas funcionan igual.')}
+    ready=true;if(!kept&&!st.nav){st.k=hoyK();st.p=libre(st.k)}if(!$('tab').value)$('tab').value=D[st.k].board;draw();crVuelve();RUTA.arranca();NU.arranca()}
+  catch(e){mem=ready=true;assets=null;draw();say('Este navegador no deja guardar el progreso. Las ideas funcionan igual.');RUTA.arranca()}
 }
-boot();
+boot(RUTA.abre());
 }
 </script></body></html>

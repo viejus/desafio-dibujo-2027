@@ -59,7 +59,7 @@ def servidor():
 class Disp:
     """Un dispositivo: contexto propio, así cada uno tiene su almacenamiento."""
 
-    def __init__(self, nav, url, ancho=1280, alto=800, hora=None, tactil=False, quieto=True, oscuro=False):
+    def __init__(self, nav, url, ancho=1280, alto=800, hora=None, tactil=False, quieto=True, oscuro=False, ruta=''):
         self.ctx = nav.new_context(viewport={'width': ancho, 'height': alto}, service_workers='block', has_touch=tactil,
                                    is_mobile=tactil, color_scheme='dark' if oscuro else 'light',
                                    reduced_motion='reduce' if quieto else 'no-preference')
@@ -68,7 +68,7 @@ class Disp:
         g.on('pageerror', lambda e: self.errores.append(str(e)))
         if hora:
             g.clock.install(time=hora)
-        g.goto(url)
+        g.goto(url + ruta)
         if hora:
             g.clock.run_for(800)
         g.wait_for_function("document.querySelector('#pags button') && !document.querySelector('#ops button')?.disabled")
