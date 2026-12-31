@@ -135,7 +135,7 @@ html:not(.app) #hoy,html.app #ini{display:none}
 #pila{position:relative;width:calc(var(--u)*105);height:calc(var(--u)*148);--t:calc(var(--u)*9.5)}
 /* sombra del color del fondo: solo se nota donde hay un cuaderno detrás */
 #hero{--ha:color-mix(in oklab,var(--alba) 62%,var(--bg));--hb:color-mix(in oklab,var(--alba) 28%,var(--bg))}#hero h1,#num1{text-shadow:0 0 .03em var(--ha),0 .03em .12em var(--ha),0 .05em .3em var(--ha)}#lema,#hoyt,#num2,#hoyh .meta p,#datos{text-shadow:0 0 2px var(--hb),0 0 4px var(--hb),0 0 8px var(--hb),0 1px 14px var(--hb)}
-#pila .lib{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:auto;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#pila .lib{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:auto;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 #pila .lib.mano{cursor:grabbing}#pila :is(.lomo,.canto,.tapa){transition:filter .15s}#pila .mano>:not(.som){filter:brightness(1.08)}@media(hover:hover){#pila:not(.moviendo):has(.lib:hover) .lib:not(:hover)>:not(.som){filter:brightness(.8)}#pila:not(.moviendo) .lib:hover>:not(.som){filter:brightness(1.14) saturate(1.1);outline:calc(var(--u)*1.1) solid #fff;outline-offset:calc(var(--u)*-1.1)}}
 #suelo i{position:absolute;inset:3%;box-shadow:calc(var(--u)*-5) calc(var(--u)*5) calc(var(--u)*9) calc(var(--u)*1) #0008}
 #pila .lib>*{position:absolute;margin:0}#pila .tapa{inset:0;--b:calc(var(--u)*3);border-radius:0 calc(var(--u)*2) calc(var(--u)*2) 0;transform:translateZ(var(--t))}
