@@ -34,6 +34,7 @@ Las pruebas usan un Supabase falso (`tests/supabase_falso.py`). Desde `localhost
 - Todo cambio pasa por `save(k, fn)`: guarda en IndexedDB, redibuja con `draw()` y avisa a la sincronización. No escribas en `D` por fuera.
 - `html.app` distingue el cuaderno del inicio. `dos()` es verdadero desde 900 px: cuaderno abierto, dos hojas.
 - `racha()`: un comodín cada 7 días dibujados, hasta 2, y se gasta solo.
+- `RUTA`: las direcciones (`#/enero/12`, `#/entrar`). El historial se escribe solo desde ahí, a partir del estado: `draw()`, `volverInicio()`, `muestra()` y `cierra()` le avisan. Pasar páginas reemplaza la entrada; antes de ir a un día, mes o pantalla se llama `RUTA.elige()` para que agregue una. Cada diálogo abierto suma una entrada y «atrás» lo cierra: un `<dialog>` nuevo entra solo, pero si necesita algo al cerrarse tiene que escuchar `cancel`.
 - `NU`: cuenta y sincronización. La pila del inicio tiene su propia física, sin librerías.
 - `quieto()` respeta `prefers-reduced-motion`. Toda animación nueva tiene que hacerlo.
 

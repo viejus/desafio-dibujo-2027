@@ -1,40 +1,27 @@
 # Pendientes
 
-## 1. Direcciones propias para cada pantalla
+## 1. Probar las direcciones en el teléfono y publicar
 
-Hoy todo corre en la misma URL: no se puede compartir una página, el botón "atrás" sale de la app y recargar vuelve al inicio.
+Cada pantalla ya tiene su dirección, en la rama `claude/epic-hawking-gi5pb9`. No va a `main` hasta que el dueño la pruebe y lo confirme.
 
-GitHub Pages no reescribe rutas, así que conviene usar `#/`: no necesita servidor, no toca el service worker y la dirección actual sigue funcionando.
+- [ ] "Atrás" y "adelante", con el botón y con el gesto
+- [ ] "Atrás" con un diálogo abierto: encuadre, festejo, visor, lámina y timer
+- [ ] En Android, "atrás" dos veces en la pantalla del código de recuperación: no tiene que perderse
+- [ ] Recargar en una página y abrir un link directo
 
-| Pantalla | Dirección |
-| --- | --- |
-| Inicio | `#/` |
-| Tapa de un cuaderno | `#/enero` |
-| Una página | `#/enero/12` |
-| Resumen del mes | `#/enero/resumen` |
-| Entrar, crear, recuperar | `#/entrar`, `#/crear-cuenta`, `#/recuperar` |
-| Cuenta | `#/cuenta`, `#/cuenta/clave`, `#/cuenta/codigo`, `#/cuenta/borrar` |
+Límites que quedan: en iPhone un link abre Safari, no la app instalada (el progreso es otro), y la app instalada no muestra la dirección para copiarla.
 
-Listo cuando:
+## 2. Recuperar la contraseña con email
 
-- "Atrás" y "adelante" recorren lo mismo que la persona recorrió, y "atrás" cierra un diálogo antes que cambiar de página.
-- Pasar páginas con flechas, dedo o rueda **reemplaza** la entrada del historial. Elegir un día, un mes o una pantalla **agrega** una.
-- Recargar deja en el mismo lugar. Una dirección inválida va al inicio.
-- Un link a una página abre esa página en el dispositivo de quien lo recibe, con su propio progreso.
-- El título de la pestaña cambia con la pantalla.
-- El código de recuperación no tiene dirección: no se puede volver a él.
-- El timer en marcha se retoma igual.
-- Hay pruebas de historial, recarga y link directo.
+Pedido del dueño: anotar el código es un punto flojo; quiere crear la cuenta con email. Primero revisar el recupero actual y proponer, sin cambiar nada antes de que lo apruebe. El correo incluido en Supabase solo llega a miembros de la organización (ver `decisiones.md`): hace falta un SMTP externo, y algunos piden dominio propio. Sin verificar todavía.
 
-Los puntos de entrada actuales son `ir()`, `voltea()`, `entrar()`, `volverInicio()` y, para la cuenta, `muestra()` y `cierra()` dentro de `NU`.
-
-## 2. Separar `index.html`
+## 3. Separar `index.html`
 
 1.500 líneas y 280 KB en un archivo. Partirlo en módulos ES por tema, sin cambiar comportamiento y con las pruebas pasando en cada paso: ideas, estado y guardado, cuaderno, inicio y física, timer, copia de seguridad, cuenta y sincronización; estilos aparte. Se puede sin compilación, sumando los archivos nuevos a la lista de `sw.js`. Decidir con el dueño si vale la pena pasar a una herramienta de compilación.
 
-Mejor hacerlo antes que el punto 1 si las rutas resultan difíciles de meter en el archivo actual.
+`RUTA` ya es un bloque aparte y puede ser su propio módulo. Las pruebas cambian la dirección de Supabase solo en `index.html`: si la cuenta se muda, ajustar `tests/conftest.py`.
 
-## 3. Verificar en dispositivos reales
+## 4. Verificar en dispositivos reales
 
 - [x] Crear cuenta y subir una foto desde iPhone, contra el servidor real
 - [ ] Ver esa foto en un segundo dispositivo
@@ -43,7 +30,7 @@ Mejor hacerlo antes que el punto 1 si las rutas resultan difíciles de meter en 
 - [ ] Recordatorio en el calendario de Apple
 - [ ] Compartir una lámina a WhatsApp
 
-## 4. Después de unas semanas de uso
+## 5. Después de unas semanas de uso
 
 Solo si el grupo sigue dibujando:
 

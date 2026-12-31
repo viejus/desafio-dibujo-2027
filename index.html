@@ -1458,13 +1458,13 @@ let tT=0;const tosta=t=>{const e=$('tos');e.hidden=false;e.textContent=t;clearTi
 // pantallas de cuenta: una por vez dentro del mismo diálogo
 const A=$('acc'),vista=v=>A.querySelector(`[data-v="${v}"]`);let va='',cod='',luego=null,otro=null;
 const alerta=(v,t,info)=>{const e=vista(v).querySelector('.ale');e.classList.toggle('info',!!info);e.textContent=t},mal=(i,t)=>{const e=$(i);if(t)e.setAttribute('aria-invalid','true');else e.removeAttribute('aria-invalid');$(i+'-e').textContent=t||'';return!t};
-function muestra(v,msg){const antes=va?vista(va):null,u=antes?.querySelector('[name=username]:not(.usu)')?.value;if((v==='cuenta'||v==='clave'||v==='nuevo'||v==='borrar')&&!S)v='entrar';va=v;A.querySelectorAll('form').forEach(f=>f.hidden=f.dataset.v!==v);const f=vista(v);f.querySelectorAll('.inp input').forEach(e=>{if(e.name!=='username'){e.value='';if(e.name!=='codigo')e.type='password'}mal(e.id,'')});f.querySelectorAll('.ojo').forEach(tapa);f.querySelectorAll('.req').forEach(e=>e.classList.remove('ok'));f.querySelectorAll('.may').forEach(e=>e.hidden=true);if(f.querySelector('.ale'))alerta(v,msg||'',true);const n=f.querySelector('[name=username]:not(.usu)');if(n&&u)n.value=u;$('accx').hidden=v==='codigo';f.querySelector('h2').id='acc-t';A.querySelectorAll('form:not([data-v="'+v+'"]) h2').forEach(h=>{if(h.id==='acc-t')h.removeAttribute('id')});if(v==='cuenta')f.querySelector('h2').id='cuq';A.setAttribute('aria-labelledby',v==='cuenta'?'cuq':'acc-t');
+function muestra(v,msg){const antes=va?vista(va):null,u=antes?.querySelector('[name=username]:not(.usu)')?.value;if((v==='cuenta'||v==='clave'||v==='nuevo'||v==='borrar')&&!S)v='entrar';va=v;RUTA.cuenta(v);A.querySelectorAll('form').forEach(f=>f.hidden=f.dataset.v!==v);const f=vista(v);f.querySelectorAll('.inp input').forEach(e=>{if(e.name!=='username'){e.value='';if(e.name!=='codigo')e.type='password'}mal(e.id,'')});f.querySelectorAll('.ojo').forEach(tapa);f.querySelectorAll('.req').forEach(e=>e.classList.remove('ok'));f.querySelectorAll('.may').forEach(e=>e.hidden=true);if(f.querySelector('.ale'))alerta(v,msg||'',true);const n=f.querySelector('[name=username]:not(.usu)');if(n&&u)n.value=u;$('accx').hidden=v==='codigo';f.querySelector('h2').id='acc-t';A.querySelectorAll('form:not([data-v="'+v+'"]) h2').forEach(h=>{if(h.id==='acc-t')h.removeAttribute('id')});if(v==='cuenta')f.querySelector('h2').id='cuq';A.setAttribute('aria-labelledby',v==='cuenta'?'cuq':'acc-t');
   if(!A.open)A.showModal();A.scrollTop=0;const c=[...f.querySelectorAll('.inp input')].find(e=>!e.value);(c&&matchMedia('(pointer:fine)').matches?c:f.querySelector('h2')).focus({preventScroll:true});pinta()}
-const abre=(v,m)=>{if(!ready)return;if(!assets){tosta('Este navegador no deja guardar el progreso, así que no se puede usar una cuenta.');return}otro=null;muestra(S?'cuenta':v==='cuenta'?'entrar':v,m)},cierra=()=>{if(A.open)A.close();va='';A.querySelectorAll('.inp input').forEach(e=>e.value='')};
+const abre=(v,m)=>{if(!ready)return;if(!assets){tosta('Este navegador no deja guardar el progreso, así que no se puede usar una cuenta.');return}otro=null;muestra(S?'cuenta':v==='cuenta'?'entrar':v,m)},cierra=()=>{if(A.open)A.close();va='';RUTA.cuenta();A.querySelectorAll('.inp input').forEach(e=>e.value='')};
 const tapa=b=>{const i=b.parentElement.querySelector('input');i.type='password';b.ariaPressed='false';b.ariaLabel=b.title='Mostrar contraseña';b.replaceChildren(ic('eye'))};
 A.querySelectorAll('.ojo').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');if(i.type==='text'){tapa(b);return}i.type='text';b.ariaPressed='true';b.ariaLabel=b.title='Ocultar contraseña';b.replaceChildren(ic('eye-off'))});
 A.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){muestra(b.dataset.ir);return}if(e.target===A){const r=A.getBoundingClientRect();if((e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)&&!A.querySelector('.ir[aria-busy=true]')&&va==='cuenta')cierra()}});
-A.addEventListener('cancel',e=>{e.preventDefault();if(va!=='codigo'&&!A.querySelector('.ir[aria-busy=true]'))cierra()});$('accx').onclick=()=>cierra();
+A.addEventListener('cancel',e=>{e.preventDefault();if(va!=='codigo'&&!A.querySelector('.ir[aria-busy=true]'))cierra()});$('accx').onclick=()=>cierra();A.addEventListener('close',()=>{if(va==='codigo'&&!A.open)A.showModal()});
 A.addEventListener('keydown',e=>e.stopPropagation());A.addEventListener('keyup',e=>{const m=e.target.closest?.('.cam')?.querySelector('.may');if(m&&e.target.autocomplete?.includes('password')&&e.getModifierState)m.hidden=!e.getModifierState('CapsLock')});
 $('ba-e').onclick=()=>abre('entrar');$('ba-c').onclick=()=>abre('crear');$('ba-u').onclick=$('ucb').onclick=()=>abre('cuenta');$('barm').onclick=()=>scrollTo({top:0,behavior:quieto()?'auto':'smooth'});
 const limU=t=>t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),limK=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -1493,7 +1493,9 @@ $('co-d').onclick=()=>baja(new File([`Desafío de dibujo 2027\n${LINK}\n\nUsuari
 const vacia=async()=>{const l=Object.keys(fotos);await quieta();N=null;const s0=S;S=null;pasa();for(let k=0;k<12;k++){await quieta();await save(k,d=>{d.done={};d.pick={};d.swap={};d.custom={};d.board=''})}for(const f of l)await assets?.delete(f).catch(()=>{});try{localStorage.removeItem('doce-copia');localStorage.removeItem('doce-timer')}catch(e){}await col?.doc('sinc').set(null);ult=0;falla='';rMemo=null;draw();portada();pinta();return s0};
 $('cuo').onclick=async()=>{const b=$('cuo'),t=b.children[1];if(b.disabled)return;b.disabled=true;t.textContent='Guardando antes de salir…';const ok=await sinc();b.disabled=false;t.textContent='Cerrar sesión';if(!S)return;if(!ok||falta){$('cus').textContent='Todavía hay cosas sin guardar en la cuenta. Conectate y probá de nuevo.';return}const k=S.at;cierra();await vacia();pide('/auth/v1/logout?scope=local',{method:'POST',headers:{Authorization:'Bearer '+k}}).catch(()=>{});tosta('Cerraste la sesión. Tu progreso quedó en la cuenta.')};
 addEventListener('online',()=>sinc());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ult>3e4)sinc()});
-return{set s(v){N=v},cambio(){if(!S||!N||propio)return;if(corre){otra=true;return}clearTimeout(espera);espera=setTimeout(sinc,2000)},arranca(){pinta();sinc()},get dentro(){return!!S},abre}})();
+return{set s(v){N=v},cambio(){if(!S||!N||propio)return;if(corre){otra=true;return}clearTimeout(espera);espera=setTimeout(sinc,2000)},arranca(){pinta();sinc()},get dentro(){return!!S},abre,
+  // abre la pantalla que pide la dirección; con sesión, las de entrar llevan a la cuenta
+  ruta(v){if(!ready||!assets){abre(v);return}otro=null;muestra(S&&['crear','entrar','olvide'].includes(v)?'cuenta':v)}}})();
 // de 20 a 24, si hoy no se marcó ningún dibujo, muestra cuánto queda del día
 let diaR=dia(Date.now()),relo=0;
 function cuenta(){clearTimeout(relo);const n=new Date(),h=dia(n.getTime());if(h!==diaR){diaR=h;rMemo=null;if(!busy)draw()}
@@ -1506,27 +1508,34 @@ addEventListener('keydown',e=>{if(!enApp()&&/^Arrow(Left|Right)$/.test(e.key))e.
 
 // direcciones: cada pantalla tiene la suya, con #/ porque GitHub Pages no reescribe rutas
 const RUTA=(()=>{
-  const TITULO=document.title,meses=M.map(m=>m.n.toLowerCase());let viva=false,anotado=false,agrega=false,yendo=false,abiertas=[];
+  const TITULO=document.title,meses=M.map(m=>m.n.toLowerCase());let viva=false,anotado=false,agrega=false,yendo=false,abiertas=[],cuenta=[];
+  // pantallas de cuenta: dirección y título. El código de recuperación no está: no tiene dirección, no se puede volver
+  const CUENTA={crear:['crear-cuenta','Crear cuenta'],entrar:['entrar','Entrar'],olvide:['recuperar','Recuperar cuenta'],cuenta:['cuenta','Tu cuenta'],clave:['cuenta/clave','Cambiar contraseña'],nuevo:['cuenta/codigo','Código de recuperación'],borrar:['cuenta/borrar','Borrar cuenta']};
   // cada diálogo abierto suma una entrada, así «atrás» lo cierra antes de cambiar de pantalla. La de la cuenta se trata aparte
   const DIALOGOS=[...document.querySelectorAll('dialog:not(#acc)')],nivel=()=>history.state?.c||[];
   const capas=()=>{abiertas=[...abiertas.filter(d=>d.open),...DIALOGOS.filter(d=>d.open&&!abiertas.includes(d))];return abiertas.map(d=>d.id)};
   history.scrollRestoration='manual';
   // null si la dirección no existe
-  const lee=h=>{if(h===''||h==='#'||h==='#/')return{};const[,m,r,...mas]=h.split('/'),k=meses.indexOf(m);if(h[1]!=='/'||k<0||mas.length)return null;
+  const lee=h=>{if(h===''||h==='#'||h==='#/')return{};const v=Object.keys(CUENTA).find(v=>h==='#/'+CUENTA[v][0]);if(v)return{v};const[,m,r,...mas]=h.split('/'),k=meses.indexOf(m);if(h[1]!=='/'||k<0||mas.length)return null;
     const p=r===undefined?-1:r==='resumen'?DIAS(k):/^[1-9]\d?$/.test(r)&&r<=DIAS(k)?r-1:null;return p===null?null:{k,p}};
   const pantalla=()=>{if(!enApp())return['#/',TITULO];const{k,p}=st,m=meses[k];
     return p<0?[`#/${m}`,`${M[k].n} · ${TITULO}`]:p===DIAS(k)?[`#/${m}/resumen`,`Resumen de ${m} · ${TITULO}`]:[`#/${m}/${p+1}`,`${p+1} de ${m} · ${TITULO}`]};
   // deja el historial como la pantalla: una entrada por lugar y, encima, una por cada diálogo
-  const escribe=()=>{anotado=false;if(yendo)return;const[u,t]=pantalla(),hay=nivel(),va=capas();let j=0;while(j<hay.length&&j<va.length&&hay[j]===va[j])j++;
-    document.title=t;
+  const escribe=()=>{anotado=false;if(yendo)return;const[u,t]=pantalla(),hay=nivel(),va=[...cuenta.map(v=>'c:'+v),...capas()];let j=0;while(j<hay.length&&j<va.length&&hay[j]===va[j])j++;
+    const C=CUENTA[cuenta[cuenta.length-1]];document.title=C?`${C[1]} · ${TITULO}`:t;
     if(hay.length>j){yendo=true;history.go(j-hay.length);return}
     if(!j&&location.hash!==u)history[agrega?'pushState':'replaceState']({c:[]},'',u);
-    for(let i=j;i<va.length;i++)history.pushState({c:va.slice(0,i+1)},'',u);
+    for(let i=j;i<va.length;i++){const x=va[i].startsWith('c:')&&CUENTA[va[i].slice(2)];history.pushState({c:va.slice(0,i+1)},'',x?'#/'+x[0]:u)}
     agrega=false};
   const anota=()=>{if(viva&&!anotado){anotado=true;queueMicrotask(escribe)}};
-  const aplica=()=>{const r=lee(location.hash);if(!r||r.k===undefined){if(enApp())volverInicio()}else if(!enApp())entrar(r.k,r.p);else if(r.k!==st.k||r.p!==st.p){mpanel(false);panel(false);rpanel(false);ir(r.k,r.p)}agrega=false;anota()};
+  const aplica=()=>{const r=lee(location.hash);if(r&&r.v)NU.ruta(r.v);else if(!r||r.k===undefined){if(enApp())volverInicio()}else if(!enApp())entrar(r.k,r.p);else if(r.k!==st.k||r.p!==st.p){mpanel(false);panel(false);rpanel(false);ir(r.k,r.p)}agrega=false;anota()};
+  const inicial=lee(location.hash);
   addEventListener('popstate',()=>{if(yendo){yendo=false;anota();return}
     const c=nivel();capas();for(const d of[...abiertas].reverse())if(!c.includes(d.id)&&d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();
+    // cuenta: se cierra el diálogo o se vuelve a la pantalla anterior
+    const va=cuenta[cuenta.length-1],vs=c.filter(x=>x.startsWith('c:')).map(x=>x.slice(2)),ult=vs[vs.length-1],A=$('acc');
+    if(va&&!ult){if(A.dispatchEvent(new Event('cancel',{cancelable:true})))A.close()}
+    else if(ult&&ult!==va&&va!=='codigo'&&ult!=='codigo'&&!A.querySelector('.ir[aria-busy=true]')){cuenta=vs;NU.ruta(ult)}
     if(c.length)anota();else aplica()});
   const mira=new MutationObserver(anota);DIALOGOS.forEach(d=>mira.observe(d,{attributeFilter:['open']}));
   return{anota,
@@ -1534,7 +1543,12 @@ const RUTA=(()=>{
     elige(){agrega=true;anota()},
     // lo que hay que dibujar al abrir, según la dirección
     abre(){const r=lee(location.hash);return r&&r.k!==undefined?{...r,app:true}:null},
-    arranca(){viva=true;escribe()}}})();
+    // la cuenta abre o cambia de pantalla; sin vista, se cerró
+    cuenta(v){if(!v)cuenta=[];else if(v==='codigo')cuenta=[v];else{if(cuenta[0]==='codigo')cuenta=[];const i=cuenta.indexOf(v);if(i<0)cuenta.push(v);else cuenta.length=i+1}anota()},
+    arranca(){const r=inicial;viva=true;
+      // con un timer en marcha, gana el timer
+      if(r&&r.v&&!document.querySelector('dialog[open]')){cuenta=nivel().filter(x=>x.startsWith('c:')&&x!=='c:codigo').map(x=>x.slice(2));NU.ruta(r.v)}
+      escribe()}}})();
 
 async function boot(s){
   if(s&&Number.isInteger(s.k)){st.k=s.k;st.p=s.p;if(s.app)document.documentElement.classList.add('app');$('tab').value=s.tab||''}

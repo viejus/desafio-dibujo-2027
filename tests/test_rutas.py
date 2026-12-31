@@ -130,3 +130,55 @@ def test_timer_con_direcciones(abre):
     assert abiertos(d) == ['tmr'] and g.evaluate('location.hash') == pagina
     g.go_back(); corre(); g.go_back(); corre()
     assert g.evaluate('location.hash') == '#/marzo/3'
+
+
+@pytest.mark.parametrize('ruta,vista', [('#/entrar', 'entrar'), ('#/crear-cuenta', 'crear'), ('#/recuperar', 'olvide')])
+def test_link_directo_a_la_cuenta(abre, ruta, vista):
+    d = abre(ruta=ruta)
+    for _ in range(2):
+        d.g.wait_for_selector(f'[data-v={vista}]:visible')
+        assert donde(d) == ruta
+        d.g.reload(); d.g.wait_for_timeout(600)
+    assert atras(d) == '#/' and abiertos(d) == []
+
+
+@pytest.mark.parametrize('ruta', ['#/cuenta', '#/cuenta/clave', '#/cuenta/codigo', '#/cuenta/borrar'])
+def test_sin_sesion_la_cuenta_pide_entrar(abre, ruta):
+    d = abre(ruta=ruta)
+    d.g.wait_for_selector('[data-v=entrar]:visible')
+    assert donde(d) == '#/entrar'
+
+
+def test_historial_de_la_cuenta(abre):
+    d = abre(); g = d.g
+    d.pagina(3); d.inicio(); g.wait_for_timeout(200)
+    g.click('#ba-e'); g.wait_for_timeout(300)
+    assert donde(d) == '#/entrar' and g.title().startswith('Entrar')
+    g.click('[data-v=entrar] [data-ir=crear]'); g.wait_for_timeout(200)
+    assert donde(d) == '#/crear-cuenta'
+    assert atras(d) == '#/entrar' and g.is_visible('[data-v=entrar]')
+    assert adelante(d) == '#/crear-cuenta' and g.is_visible('[data-v=crear]')
+    g.click('#accx'); g.wait_for_timeout(300)
+    assert donde(d) == '#/' and abiertos(d) == []
+    assert atras(d) == '#/enero/3'
+
+
+def test_el_codigo_no_tiene_direccion_ni_se_pierde(abre):
+    d = abre(); g = d.g
+    g.click('#ba-c'); g.fill('#cr-u', 'ana'); g.fill('#cr-c', 'una-clave-larga'); g.click('[data-v=crear] .ir')
+    g.wait_for_selector('#co-k:visible'); g.wait_for_timeout(300)
+    assert donde(d) == '#/'
+    codigo = g.inner_text('#co-k')
+    assert atras(d) == '#/' and g.inner_text('#co-k') == codigo
+    d.codigo()
+    assert donde(d) == '#/' and abiertos(d) == []
+    # con sesión, cada pantalla de la cuenta tiene la suya y cambiar la contraseña no deja entradas
+    g.click('#ba-u'); g.wait_for_timeout(300)
+    assert donde(d) == '#/cuenta'
+    g.click('[data-v=cuenta] [data-ir=clave]'); g.wait_for_timeout(200)
+    assert donde(d) == '#/cuenta/clave'
+    g.fill('#ca-a', 'una-clave-larga'); g.fill('#ca-c', 'otra-clave-larga'); g.click('[data-v=clave] .ir')
+    g.wait_for_timeout(1500)
+    assert donde(d) == '#/' and abiertos(d) == []
+    g.goto(g.url.split('#')[0] + '#/entrar'); g.wait_for_timeout(500)
+    assert donde(d) == '#/cuenta' and g.is_visible('[data-v=cuenta]')
