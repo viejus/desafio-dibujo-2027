@@ -7,7 +7,7 @@ El código está en la rama y pasa las pruebas contra el Supabase falso. **No va
 - [ ] SMTP en Supabase (Gmail propio de la app, `smtp.gmail.com`, puerto 465). La contraseña de aplicación va solo ahí
 - [ ] Plantillas "Reset password" y "Change email address" con `{{ .Token }}` en el texto
 - [ ] "Confirm email" prendido, "Secure email change" apagado
-- [ ] Desplegar la función `cuenta` (versión 3, sirve también para la app publicada)
+- [x] Desplegar la función `cuenta` (versión 3, sirve también para la app publicada)
 - [ ] Probar contra el servidor real. Sin verificar: que el código de recuperación confirme una cuenta recién creada
 - [ ] No probar "Agregar email" con una cuenta que se use: después la app publicada no la deja entrar hasta que salga esta versión
 
