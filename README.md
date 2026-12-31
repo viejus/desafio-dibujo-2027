@@ -22,6 +22,7 @@ Si el repositorio tiene otro nombre o está en otra cuenta, cambiá la direcció
 | `sw.js` | Hace que funcione sin conexión |
 | `manifest.webmanifest`, `icono-*.png` | Para instalarla como app |
 | `vista-previa.jpg` | Imagen que aparece al compartir el link |
+| `recordatorios/` | Aviso diario para el calendario de Apple, uno por horario |
 | `fonts/` | Gabarito y Gloock, con licencia SIL Open Font |
 
 Es una página estática, sin nada que compilar.

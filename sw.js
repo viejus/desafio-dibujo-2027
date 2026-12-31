@@ -1,6 +1,6 @@
 // Funciona sin conexión: guarda la página, las fuentes y los íconos.
 // La página se pide primero a la red, así los cambios llegan solos.
-const V = 'dibujo-2027-v1';
+const V = 'dibujo-2027-v2';
 const BASE = ['./', 'manifest.webmanifest', 'icono-180.png', 'icono-192.png', 'icono-512.png',
   'fonts/gabarito-latin-wght-normal.woff2', 'fonts/gabarito-latin-ext-wght-normal.woff2',
   'fonts/gloock-latin-400-normal.woff2', 'fonts/gloock-latin-ext-400-normal.woff2'];
@@ -15,6 +15,8 @@ self.addEventListener('activate', e => e.waitUntil(
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  // los recordatorios (.ics) van directo a la red
+  if (r.url.split(/[?#]/)[0].endsWith('.ics')) return;
   if (r.mode === 'navigate') {
     e.respondWith((async () => {
       const c = await caches.open(V);
