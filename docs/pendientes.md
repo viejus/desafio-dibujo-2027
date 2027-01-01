@@ -10,9 +10,10 @@ Publicadas. El recupero por mail está probado contra el servidor real, y el có
 
 Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la contraseña de aplicación del Gmail de la app.
 
-## 2. Días futuros cerrados
+## 2. Días futuros cerrados (en la rama, sin publicar)
 
-Pedido del dueño: ver las categorías solo del día y de los anteriores, y no poder subir imágenes a un día posterior a la fecha. A definir: si tampoco se puede marcar sin foto ni usar el timer, y qué muestra una página futura (también llegando por link). No es un candado: las ideas están en el código, que es público, y la fecha es la del teléfono.
+- [ ] Probar en el teléfono y publicar.
+- No es un candado: las ideas están en el código público y la fecha es la del dispositivo.
 
 ## 3. Separar `index.html`
 

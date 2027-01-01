@@ -229,7 +229,7 @@ html:not(.app) #ini{display:flex;flex-direction:column}#hoyh{display:none}#resta
     <div class="hoja" id="der">
     <div id="top"><button id="volver"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg>Categorías</button><span id="hecho"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hecho</span><span id="tema"></span>
       <div id="mbox"><button id="mnu" aria-label="Más opciones" title="Más opciones" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-ellipsis"/></svg></button><div id="menu" role="menu" hidden><button id="cambiar" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#i-image-up"/></svg>Cambiar foto</button><button id="cdia" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#i-share-2"/></svg>Compartir dibujo</button><button id="ayer" role="menuitem"></button><button id="listo" role="menuitem"></button></div></div></div>
-    <div id="rder" hidden></div><div id="vacia" hidden><b></b><span></span>Elegí una categoría en la hoja de al lado.</div><p id="idea" aria-live="polite">Abriendo el cuaderno…</p><p id="hist"></p><div id="links"></div><div id="cron" hidden><span><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>Dibujar con timer</span><div><button data-m="10">10 min</button><button data-m="20">20 min</button><button data-m="30">30 min</button></div><button id="crov" hidden><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><b></b><span>Volver al timer</span></button></div>
+    <div id="rder" hidden></div><div id="vacia" hidden><b></b><span></span><em>Elegí una categoría en la hoja de al lado.</em></div><p id="idea" aria-live="polite">Abriendo el cuaderno…</p><p id="hist"></p><div id="links"></div><div id="cron" hidden><span><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>Dibujar con timer</span><div><button data-m="10">10 min</button><button data-m="20">20 min</button><button data-m="30">30 min</button></div><button id="crov" hidden><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><b></b><span>Volver al timer</span></button></div>
     <div id="zona"><img id="img" alt="Foto de tu dibujo" hidden><button id="ver" aria-label="Ver el dibujo en grande" title="Ver en grande" hidden><svg class="ic" aria-hidden="true"><use href="#i-maximize-2"/></svg></button><button id="subir"><svg class="ic" aria-hidden="true"><use href="#i-image-up"/></svg><span id="subt"></span></button></div><p id="nota" role="status"></p></div>
     <div id="pie"><button id="ant" aria-label="Página anterior" title="Página anterior"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span id="num"></span><button id="sig" aria-label="Página siguiente" title="Página siguiente"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
   </div></div>
@@ -273,7 +273,7 @@ html:not(.app) #ini{display:flex;flex-direction:column}#hoyh{display:none}#resta
 #est .tapa{width:100%;--b:4px;aspect-ratio:105/148;border-radius:2px 8px 8px 2px;margin-bottom:9px;outline:.8px dashed var(--claro);outline-offset:-2.4px;font-style:normal;transition:transform .18s}@media(hover:hover){#est button:hover .tapa{transform:translateY(-4px) rotate(-1deg)}}
 #est .placa{padding:3.8cqw 5cqw 3.6cqw;outline:0}#est .placa b{font-size:14.5cqw}#est .tapa.foto .placa{padding:1.8cqw 3.5cqw 2cqw}#est .tapa.foto .placa b{font-size:11cqw}
 /* una hoja en el teléfono; cuaderno abierto con dos desde 900px: a la izquierda se elige, a la derecha va el dibujo */
-.hoja{display:contents}#cab{display:flex;align-items:center;gap:8px;min-height:44px}#cab[hidden],#top[hidden]{display:none}.ops .ele,.ops button.ele:hover{background:color-mix(in oklab,var(--t) 36%,#fff)!important}@media(min-width:900px){.ops button{transition:background-color .2s}}#vacia{display:none}#cartel{display:none}
+.hoja{display:contents}#cab{display:flex;align-items:center;gap:8px;min-height:44px}#cab[hidden],#top[hidden]{display:none}.ops .ele,.ops button.ele:hover{background:color-mix(in oklab,var(--t) 36%,#fff)!important}@media(min-width:900px){.ops button{transition:background-color .2s}}#vacia{display:none}#vacia em{font-style:normal}#vacia.cerrada{display:grid}#vacia.cerrada[hidden]{display:none}@media(max-width:899px){#vacia.cerrada{justify-items:center;text-align:center;gap:10px;padding:48px 16px}#vacia.cerrada b{font:400 120px/.8 Gloock,Georgia,serif}#vacia.cerrada span{font:400 28px/1.2 Gloock,Georgia,serif;margin-bottom:10px}}#cartel{display:none}
 @media(max-width:679px){#mesb{padding:0 4px;margin-left:-4px;gap:3px}#mesb .ic{width:18px;height:18px}}@media(max-width:359px){#cap h1{font-size:18px!important}#mesb{gap:0;padding:0 2px;margin-left:-2px}#mesb .ic{width:15px;height:15px}#rab{padding-inline:3px!important;gap:3px}}
 @media(max-width:899px){#mesa{grid-template-columns:minmax(0,1fr)!important}#lado{width:100%;max-width:560px;margin:auto}}
 @media(min-width:900px){
@@ -846,6 +846,8 @@ const ten=()=>{let s=0;for(let k=0;k<12;k++)s+=count(k);return s};
 // lo dibujado antes de las fichas conserva su consigna original
 const idea=(k,p)=>{const i=D[k].pick[p];if(i!=null)return{i,...ficha(k,p)[i]};if(D[k].done[p])return{i:5,...fant(D[k].custom[p]||M[k].p[D[k].swap[p]??p])};return null};
 const say=t=>$('nota').textContent=t;
+// una página se abre el día que le toca: antes no muestra ideas ni deja subir. Lo ya hecho se ve siempre
+const futuro=(k,p)=>p>=0&&p<DIAS(k)&&!D[k].done[p]&&new Date(2027,k,p+1)>Date.now();
 
 function hoyK(){const n=new Date(),y=n.getFullYear(),m=n.getMonth();if(y<2027)return 0;if(y===2027)return m;
   for(let k=0;k<12;k++)if(count(k)<DIAS(k))return k;return 11}
@@ -913,12 +915,12 @@ function tapar(k,p){
   const u=$('est').children[k].firstChild.style.backgroundImage;t.classList.toggle('foto',!!u);t.classList.toggle('lista',count(k)===DIAS(k));t.style.backgroundImage=u;
 }
 function draw(){
-  const k=st.k,p=st.p,m=M[k],d=D[k],x=idea(k,p),h=d.done[p];
+  const k=st.k,p=st.p,m=M[k],d=D[k],F=futuro(k,p),x=F?null:idea(k,p),h=d.done[p];
   document.documentElement.style.setProperty('--c',m.c);document.documentElement.style.setProperty('--gi',k===1||k===9?-24:24); // los amarillos van al naranja: hacia el otro lado dan un verde ácido
 
   if(muroK!==k){muroK=k;dock.elige(k);$('muro').innerHTML=fir(k,'muro-p','var(--muro)',2.6)+'<rect width="100%" height="100%" fill="url(#muro-p)"/>'}
   $('tit').textContent=m.n;const RS=esRes(k,p);$('rizq').hidden=$('rder').hidden=!RS;if(RS)resumen(k);$('resb').classList.toggle('on',RS);$('resb').ariaCurrent=RS?'true':null;$('resb').children[1].textContent=$('resb').title=`Resumen de ${m.n.toLowerCase()}`;$('num').textContent=p<0||RS?'':p+1;
-  const D2=dos();eraDos=D2;$('ops').hidden=p<0||RS||!!x&&!D2;$('cab').hidden=RS||!!x&&!D2;$('top').hidden=!x;$('vacia').hidden=!!x||!D2||RS;$('vacia').children[0].textContent=p+1;$('vacia').children[1].textContent=`de ${m.n.toLowerCase()}`;$('tema').hidden=$('mbox').hidden=$('idea').hidden=!x;$('hecho').hidden=!h;$('hist').hidden=!(x&&x.h);$('zona').hidden=!x;$('links').hidden=!x;$('volver').hidden=!x||!!h||D2;$('volver').disabled=!ready;
+  const D2=dos();eraDos=D2;$('ops').hidden=p<0||RS||F||!!x&&!D2;$('cab').hidden=RS||F||!!x&&!D2;$('top').hidden=!x;$('vacia').hidden=!F&&(!!x||!D2||RS);$('vacia').classList.toggle('cerrada',F);$('vacia').lastElementChild.textContent=F?`Disponible desde el ${p+1} de ${m.n.toLowerCase()}.`:'Elegí una categoría en la hoja de al lado.';$('vacia').children[0].textContent=p+1;$('vacia').children[1].textContent=`de ${m.n.toLowerCase()}`;$('tema').hidden=$('mbox').hidden=$('idea').hidden=!x;$('hecho').hidden=!h;$('hist').hidden=!(x&&x.h);$('zona').hidden=!x;$('links').hidden=!x;$('volver').hidden=!x||!!h||D2;$('volver').disabled=!ready;
   if(x){if($('tema').dataset.i!=x.i){const no=document.createElement('span');no.textContent=TOP[x.i][0];$('tema').dataset.i=x.i;$('tema').replaceChildren(chip(x.i),no)}$('idea').textContent=x.t;$('hist').textContent=x.d||x.h||'';if(x.d){const c=document.createElement('b');c.textContent=x.h;$('hist').append(c)}}
   if(p<0||RS||x&&!D2);
   else if($('ops').dataset.f===k+'-'+p);
@@ -1045,7 +1047,7 @@ const copia=(el,id)=>{const L=$('libro'),l=caja(L),r=caja(el),c=el.cloneNode(tru
   c.style.cssText+=`;position:absolute;z-index:2;margin:0;pointer-events:none;left:${r.left-l.left-L.clientLeft}px;top:${r.top-l.top-L.clientTop}px;width:${r.width}px;height:${r.height}px`;fantasmas.push(c);return c};
 const mover=(a,b,z)=>`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${z})`;
 const detalles=()=>[$('hist'),$('links'),$('zona')].filter(e=>!e.hidden),encabezado=()=>[$('volver'),$('mbox'),$('tema').querySelector('span')];
-function elegir(k,p,i,fila){const y=FILA[i];
+function elegir(k,p,i,fila){if(futuro(k,p))return;const y=FILA[i];
   if(!ready||busy||D[k].done[p]||D[k].pick[p]===i)return;const tec=document.activeElement===fila||document.activeElement===$('azar');say('');limpiar();
   // con las dos hojas a la vista el texto no cruza el lomo: la ficha aparece en su lugar, en la hoja derecha
   if(dos()){save(k,v=>{v.pick[p]=i});if(!quieto())[$('tema'),$('mbox'),$('idea'),...detalles()].forEach((e,j)=>e.animate([{opacity:0,transform:j>1?'translateY(8px)':'none'},{opacity:1,transform:'none'}],{duration:260,delay:Math.max(0,j-2)*35,easing:'ease-out',fill:'backwards'}));return}
@@ -1089,7 +1091,7 @@ $('volver').onclick=()=>{
 };
 $('pags').onclick=e=>{const b=e.target.closest('button');if(b){const q=+b.dataset.p,a=st.p;st.sure=false;if(q===a)return;RUTA.elige();if(dos()){voltea(st.k,q);return}const h=a<0&&!quieto()?(limpiar(),giro(st.k)):null;ir(st.k,q,true);if(h)abrir(h)}};
 /* vista previa de una hoja de la tira: el dibujo grande, o qué tiene elegido */
-const cartel=i=>{const C=$('cartel');if(i==null||!dos()){C.hidden=true;return}const k=st.k,e=D[k].done[i],x=idea(k,i),f=[k,i,e?.photo,x?.i].join();if(C.f!==f){C.f=f;const n=document.createElement('b'),s=document.createElement('span'),L=[];s.textContent=`${i+1} de ${M[k].n.toLowerCase()}`;
+const cartel=i=>{const C=$('cartel');if(i==null||!dos()){C.hidden=true;return}const k=st.k,e=D[k].done[i],x=futuro(k,i)?null:idea(k,i),f=[k,i,e?.photo,x?.i].join();if(C.f!==f){C.f=f;const n=document.createElement('b'),s=document.createElement('span'),L=[];s.textContent=`${i+1} de ${M[k].n.toLowerCase()}`;
     if(e){const h=document.createElement('i');if(e.photo)h.style.backgroundImage=`url("${url(e)}")`;else h.style.backgroundColor=TOP[x.i][1];L.push(h)}n.textContent=x?x.t:'Sin elegir';C.replaceChildren(...L,n,s)}
   C.hidden=false;const m=$('lado').getBoundingClientRect(),q=$('pags').children[i].getBoundingClientRect();C.style.left=Math.min(innerWidth-C.offsetWidth-8,Math.max(8,q.left+q.width/2-C.offsetWidth/2))-m.left+'px'};
 $('pags').addEventListener('pointermove',e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse')cartel(+b.dataset.p)});$('pags').addEventListener('pointerleave',()=>cartel());
@@ -1135,7 +1137,7 @@ L.addEventListener('dragleave',e=>{if(trae(e)&&--dentro<=0){dentro=0;L.classList
 addEventListener('dragover',e=>{if(trae(e))e.preventDefault()});
 addEventListener('drop',e=>{if(!trae(e))return;e.preventDefault();dentro=0;L.classList.remove('cae');if(L.contains(e.target))foto(e.dataTransfer.files[0])});
 addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();foto(f)}});
-async function foto(f){if(!f||st.p<0||esRes(st.k,st.p)||!enApp()||document.querySelector('dialog[open]'))return;const{k,p}=st;if(!ready||!assets){say('Acá no se pueden guardar fotos.');return}
+async function foto(f){if(!f||st.p<0||esRes(st.k,st.p)||!enApp()||document.querySelector('dialog[open]'))return;const{k,p}=st;if(futuro(k,p))return;if(!ready||!assets){say('Acá no se pueden guardar fotos.');return}
   if(!idea(k,p)){say('Primero elegí una categoría.');return}
   if(f.type&&!f.type.startsWith('image/')){say('El archivo no es una imagen.');return}
   st.sure=false;say('');let b;try{b=await encuadrar(f)}catch(x){say('No se pudo abrir la foto. Probá con otra o en JPG.');return}if(!b)return;say('Subiendo la foto…');
@@ -1347,7 +1349,7 @@ const suelta=(e,no)=>{if(!g||e.pointerId!==g.id)return;const{va,o,l}=g;g=null;if
 addEventListener('pointerup',e=>suelta(e));addEventListener('pointercancel',e=>suelta(e,true));
 // apilar: cada uno vuelve volando a su lugar, de abajo hacia arriba
 $('apila').onclick=()=>{suelto=false;NL.hidden=true;$('apila').hidden=true;$('entra').focus({preventScroll:true});const t=performance.now();mide();ida=base().map((b,n)=>{const o=B.find(o=>o.k===b.k);return{o,a:{x:o.x,y:o.y,z:o.z,r:o.r-Math.round((o.r-b.r)/360)*360},b:{x:b.x,y:b.y,z:b.z,r:b.r},t0:t+(quieto()?-999:n*45)}});ult=0;anda()}}
-const destino=()=>{const h=hoyP();if(h&&D[h[0]].done[h[1]]){const q=libre(h[0]);if(!D[h[0]].done[q])return[h[0],q]}return h||[st.k??hoyK(),Math.max(0,libre(st.k??hoyK()))]};
+const destino=()=>{const h=hoyP();if(h&&D[h[0]].done[h[1]]){const q=libre(h[0]);if(!D[h[0]].done[q]&&!futuro(h[0],q))return[h[0],q]}return h||[st.k??hoyK(),Math.max(0,libre(st.k??hoyK()))]};
 /* logros: se calculan con lo que ya está guardado. [nombre, ícono, color, cuánto va, cuánto pide] */
 function logros(){const T=ten(),R=racha(),N=TOP.map(()=>0),lle=M.filter((_,k)=>count(k)===DIAS(k)).length;for(let k=0;k<12;k++)porTema(k).forEach((n,i)=>N[i]+=n);
   return[['Primer dibujo','check','#fff',T,1],['Racha de 3','flame','#f0a53a',R.m,3],['Racha de 7','flame','#e87fa4',R.m,7],['Racha de 30','flame','#ee6a55',R.m,30],['Racha de 100','flame','#9b7fe0',R.m,100],['Las siete categorías','shapes','#4fbdb3',N.filter(Boolean).length,7],
@@ -1373,7 +1375,7 @@ $('heco').onclick=()=>$('hec').close();$('hecc').onclick=()=>{$('hec').close();h
 
 /* ideas del día en el inicio: elegir desde ahí es un paso menos */
 let cF='';
-function ideasHoy(){const[k,p]=destino(),y=new Date().getFullYear(),e=D[k].done[p],muestra=ready&&!e&&y<2028,pk=D[k].pick[p],f=muestra?`${k}-${p}-${pk}`:'gen';if(f===cF)return;cF=f;const hoy=hoyP(),esHoy=hoy&&hoy[0]===k&&hoy[1]===p;
+function ideasHoy(){const[k,p]=destino(),y=new Date().getFullYear(),e=D[k].done[p],muestra=ready&&!e&&y<2028&&!futuro(k,p),pk=D[k].pick[p],f=muestra?`${k}-${p}-${pk}`:'gen';if(f===cF)return;cF=f;const hoy=hoyP(),esHoy=hoy&&hoy[0]===k&&hoy[1]===p;
   $('temt').textContent=muestra?esHoy?'Ideas para hoy':`Ideas para el ${p+1} de ${M[k].n.toLowerCase()}`:'Siete categorías';$('temp').textContent=muestra?pk!=null?`Tenés elegida ${TOP[pk][0].toLowerCase()}. Podés cambiarla.`:'Elegí una y se abre la página.':'Cada página trae una idea distinta por categoría. Elegís la que quieras o la dejás al azar.';
   if(!muestra){$('cats').replaceChildren(...ORDEN.map(i=>{const e=document.createElement('li'),t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=TOP[i][0];s.textContent=SOBRE[i];t.append(b,s);e.append(chip(i),t);return e}));return}
   const F=ficha(k,p);$('cats').replaceChildren(...ORDEN.map(i=>{const l=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('span');b.className='eli';b.style.setProperty('--t',TOP[i][1]);n.textContent=TOP[i][0];s.textContent=titulo(i,F[i]);b.append(chip(i),n,s);if(pk===i)b.style.outline='3px solid var(--ink)',b.style.outlineOffset='3px',b.ariaCurrent='true';b.onclick=async()=>{if(busy)return;await save(k,d=>{d.pick[p]=i});entrar(k,p)};l.append(b);return l}))}
@@ -1404,7 +1406,7 @@ const crSuena=()=>{try{navigator.vibrate?.([200,120,200])}catch(e){}crVoz();if(!
 function crPinta(){if(!CR)return;const x=idea(CR.k,CR.p);if(!x)return;const q=crQ(),L=CR.listo,n=document.createElement('span');n.textContent=TOP[x.i][0];$('tmc').replaceChildren(chip(x.i),n);$('tmi').textContent=x.t;$('tmh').textContent=x.d||x.h||'';if(x.d&&x.h){const c=document.createElement('b');c.textContent=x.h;$('tmh').append(c)}$('tmr').classList.toggle('hora',!!L);
   const t=L?(L===1?'0:00':crX(q)):crX(q);if($('tmt').ariaLabel!==t){$('tmt').ariaLabel=t;$('tmt').replaceChildren(...[...t].map(c=>{const i=document.createElement('i');i.textContent=c;if(c===':')i.className='d';return i}))}
   const f=L===1?'Terminó el tiempo. Si te falta, seguí dibujando.':'';if($('tmf').textContent!==f)$('tmf').textContent=f;$('tmb').firstChild.style.width=100-q/(CR.min*60)*100+'%';$('tmr1').hidden=!!L;$('tmr2').hidden=!L;$('tms').hidden=!assets;$('tmp').textContent=CR.pausa==null?'Pausar':'Seguir';$('tmx').ariaLabel=$('tmx').title=L?'Cerrar':'Volver al cuaderno';$('crov').children[1].textContent=t}
-function cronFila(){const x=st.p>=0&&!esRes(st.k,st.p)?idea(st.k,st.p):null,h=x&&D[st.k].done[st.p];if(CR&&ready&&D[CR.k].done[CR.p])crFuera();const es=CR&&CR.k===st.k&&CR.p===st.p;$('cron').hidden=!x||!!h||!ready;$('cron').children[0].hidden=$('cron').children[1].hidden=!!es;$('crov').hidden=!es;crPinta()}
+function cronFila(){const x=st.p>=0&&!esRes(st.k,st.p)&&!futuro(st.k,st.p)?idea(st.k,st.p):null,h=x&&D[st.k].done[st.p];if(CR&&ready&&D[CR.k].done[CR.p])crFuera();const es=CR&&CR.k===st.k&&CR.p===st.p;$('cron').hidden=!x||!!h||!ready;$('cron').children[0].hidden=$('cron').children[1].hidden=!!es;$('crov').hidden=!es;crPinta()}
 const crFuera=()=>{CR=null;clearTimeout(crT);crG();if($('tmr').open)$('tmr').close();crLuz()},crAbre=()=>{crPinta();if(!$('tmr').open)$('tmr').showModal();crLuz()};
 function crTic(){clearTimeout(crT);if(!CR)return;if(!CR.listo&&CR.pausa==null&&crQ()<=0){CR.listo=1;crG();crSuena()}crPinta();
   if(CR.listo){if($('tmr').open){crLuz();return}if(!document.querySelector('dialog[open]')&&!busy){if(!enApp()||st.k!==CR.k||st.p!==CR.p){RUTA.elige();document.documentElement.classList.add('app');ir(CR.k,CR.p)}crAbre();return}}

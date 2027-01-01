@@ -1,11 +1,15 @@
 """Levanta la app y un Supabase falso en puertos libres. Nunca toca el proyecto real."""
-import http.server, os, pathlib, re, secrets, threading
+import http.server, os, pathlib, re, secrets, threading, time
+from datetime import datetime
 import pytest
 from playwright.sync_api import sync_playwright
 import supabase_falso as falso
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 INTERNO = '@cuentas.viejus.github.io'
+# las páginas se abren el día que les toca: sin hora propia, las pruebas corren como si fuera el 31/1/2027
+CORRIDA = int((datetime(2027, 1, 31, 12).timestamp() - time.time()) * 1000)
+RELOJ = '''{const O=Date,d=%d;window.Date=class extends O{constructor(...a){a.length?super(...a):super(O.now()+d)}static now(){return O.now()+d}}}''' % CORRIDA
 FOTO = str(RAIZ / 'tests' / 'foto.jpg')
 
 
@@ -64,6 +68,8 @@ class Disp:
         self.ctx = nav.new_context(viewport={'width': ancho, 'height': alto}, service_workers='block', has_touch=tactil,
                                    is_mobile=tactil, color_scheme='dark' if oscuro else 'light',
                                    reduced_motion='reduce' if quieto else 'no-preference')
+        if not hora:
+            self.ctx.add_init_script(RELOJ)
         self.g = g = self.ctx.new_page()
         self.errores = []
         g.on('pageerror', lambda e: self.errores.append(str(e)))
