@@ -41,6 +41,7 @@ Las pruebas usan un Supabase falso (`tests/supabase_falso.py`). Desde `localhost
 - `racha()`: un comodín cada 7 días dibujados, hasta 2, y se gasta solo.
 - `RUTA`: las direcciones (`#/enero/12`, `#/entrar`). El historial se escribe solo desde ahí, a partir del estado: `draw()`, `volverInicio()`, `muestra()` y `cierra()` le avisan. Pasar páginas reemplaza la entrada; antes de ir a un día, mes o pantalla se llama `RUTA.elige()` para que agregue una. Cada diálogo abierto suma una entrada y «atrás» lo cierra: un `<dialog>` nuevo entra solo, pero si necesita algo al cerrarse tiene que escuchar `cancel`.
 - `NU`: cuenta y sincronización. La pila del inicio tiene su propia física, sin librerías.
+- El inicio termina en los doce cuadernos. Recordatorio, copia, instalar, invitar, comentarios y «cómo funciona» están en «Más» (`#mm`); cada fila abre su `dialog.hja` encima. Algo nuevo de ese tipo va ahí, no al inicio.
 - `quieto()` respeta `prefers-reduced-motion`. Toda animación nueva tiene que hacerlo.
 
 ## Sincronización

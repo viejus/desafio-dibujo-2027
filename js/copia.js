@@ -1,7 +1,7 @@
 // Copia de seguridad
 import {DIAS,$,enApp,G} from './base.js';
 import {D,ten,fotos,busy,save} from './estado.js';
-import {quieto,draw} from './cuaderno.js';
+import {draw} from './cuaderno.js';
 import {puedeMandar,baja,manda} from './lamina.js';
 import {portada} from './inicio.js';
 import {NU} from './cuenta.js';
@@ -20,7 +20,7 @@ export const sinCopia=()=>NU.dentro?0:Math.max(0,ten()-(ultima()?.n||0));
 export function verCopia(){const u=ultima(),n=ten();$('coco').disabled=$('coar').disabled=!n;$('cofe').textContent=!n?'':u?`Última copia: ${new Date(u.t).toLocaleDateString('es-AR',{day:'numeric',month:'long'})}, con ${u.n} ${u.n===1?'dibujo':'dibujos'}.`:'Todavía no hiciste ninguna copia.'}
 export async function copiaCodigo(t,txt){const c=codigo(),n=ten();let ok=true;try{await navigator.clipboard.writeText(c)}catch(e){ok=false}if(ok){try{localStorage.setItem('doce-copia',JSON.stringify({n,t:Date.now()}))}catch(e){}t.textContent='Código copiado';clearTimeout(t.t);t.t=setTimeout(()=>t.textContent=txt,2500);$('coma').hidden=true}verCopia();return ok}
 export const muestraCodigo=()=>{$('coma').value=codigo();$('coma').hidden=false;$('coma').focus();$('coma').select()};
-export const irCopia=()=>{if(enApp())$('casa').click();requestAnimationFrame(()=>$('copia').scrollIntoView({behavior:quieto()?'auto':'smooth',block:'center'}))};
+export const irCopia=()=>{if(enApp())$('casa').click();verCopia();$('dcopia').showModal()};
 // archivo: 8 letras de marca, largo del índice, índice en JSON y las fotos una atrás de otra
 export const MARCA='DIBUJO27';
 export const marcaCopia=()=>{try{localStorage.setItem('doce-copia',JSON.stringify({n:ten(),t:Date.now()}))}catch(e){}verCopia()};

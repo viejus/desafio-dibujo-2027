@@ -10,9 +10,9 @@ Publicadas. El recupero por mail está probado contra el servidor real, y el có
 
 Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la contraseña de aplicación del Gmail de la app.
 
-## 2. Inicio más corto
+## 2. Inicio más corto (en la rama, sin publicar)
 
-Lo que hoy va debajo de los 12 cuadernos pasa a un menú u otra sección (puede ser el perfil). La organización queda a criterio de Claude; proponerla antes de hacerla.
+- [ ] Probar el menú «Más» en el teléfono y publicar.
 
 ## 3. Verificar en dispositivos reales
 
