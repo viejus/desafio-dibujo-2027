@@ -22,12 +22,16 @@ Las pruebas usan un Supabase falso (`tests/supabase_falso.py`). Desde `localhost
 
 ## Archivos
 
-- `index.html`: toda la app, sin compilación ni dependencias. Está por separarse (ver pendientes).
-- `sw.js`: uso sin conexión. La página va primero a la red; lo demás, a la caché. **Si cambiás un archivo que no es `index.html`, subí el número de `V`.**
+- `index.html`: el HTML. `estilos.css`: los estilos. Sin compilación ni dependencias.
+- `js/`: módulos ES. `main.js` (arranque), `base`, `ideas`, `estado`, `cuaderno`, `tapas`, `racha`, `visor`, `foto`, `tablero`, `lamina`, `galeria`, `copia`, `ajustes`, `pila`, `logros`, `inicio`, `timer`, `cuenta`, `rutas`.
+- `sw.js`: uso sin conexión. La página, los estilos y `js/` van juntos, primero a la red (lista `CODIGO`: **un módulo nuevo se agrega ahí**). Lo demás sale de la caché: si cambiás una fuente o un ícono, subí el número de `V`.
 - `supabase/migrations/`, `supabase/functions/cuenta/`: copia de lo que está en producción.
 - `recordatorios/*.ics`: avisos para el calendario de Apple, uno por media hora.
 
-## Cómo está armado `index.html`
+## Cómo está armado el código
+
+- Los módulos se importan en círculo. Por eso al cargar solo declaran; lo que hace algo (escuchar, dibujar) va en `inicia()`, que `main.js` llama **en un orden que importa**.
+- Un import no se puede reasignar: lo que cambia más de un módulo vive en `G` (`base.js`): `col`, `assets`, `mem`, `ready`, `eraDos`, `rMemo`.
 
 - `$('id')` es `getElementById`. `ic('nombre')` arma un ícono Lucide desde los `<symbol id="i-…">` del principio.
 - Estado: `D[k]` es el mes `k` (0 a 11): `{done:{p:{at,photo?,ay?}}, pick:{p:categoría}, swap, custom, board}`. `st.k` y `st.p` dicen dónde está parado: `p=-1` es la tapa, `p===DIAS(k)` es el resumen del mes.

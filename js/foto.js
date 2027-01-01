@@ -1,0 +1,61 @@
+// Subir una foto y encuadrarla
+import {$,DIAS,G,enApp,ic} from './base.js';
+import {D,st,count,idea,say,futuro,save} from './estado.js';
+import {esRes} from './cuaderno.js';
+import {foto0,cierre} from './logros.js';
+
+export async function chica(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const z=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*z);c.height=Math.round(i.naturalHeight*z);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+  return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('foto')),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+// soltar o pegar una imagen en cualquier parte de la ficha
+export const trae=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+export let dentro=0;
+export let L;
+export async function foto(f){if(!f||st.p<0||esRes(st.k,st.p)||!enApp()||document.querySelector('dialog[open]'))return;const{k,p}=st;if(futuro(k,p))return;if(!G.ready||!G.assets){say('Acá no se pueden guardar fotos.');return}
+  if(!idea(k,p)){say('Primero elegí una categoría.');return}
+  if(f.type&&!f.type.startsWith('image/')){say('El archivo no es una imagen.');return}
+  st.sure=false;say('');let b;try{b=await encuadrar(f)}catch(x){say('No se pudo abrir la foto. Probá con otra o en JPG.');return}if(!b)return;say('Subiendo la foto…');
+  try{const antes=foto0(),nuevo=!D[k].done[p],a=await G.assets.upload(b),old=D[k].done[p]?.photo;
+    if(await save(k,d=>{d.done[p]={at:d.done[p]?.at||Date.now(),photo:a.id}})){say(count(k)===DIAS(k)?'Foto guardada. Cuaderno completado.':'Foto guardada.');if(old)G.assets.delete(old).catch(()=>{});if(nuevo)cierre(k,p,antes)}
+    else{G.assets.delete(a.id).catch(()=>{});say('No se pudo guardar la foto. Probá de nuevo.')}}
+  catch(x){say('No se pudo subir la foto. Probá con otra o en JPG.')}}
+/* encuadre: la foto entra en una hoja A6, derecha y sin la mesa alrededor */
+export const LADO=1000;
+export let E=null;
+export const eGeo=(W,H)=>{const t=E.an*Math.PI/180,q=E.gi%2,iw=q?E.im.naturalHeight:E.im.naturalWidth,ih=q?E.im.naturalWidth:E.im.naturalHeight,c=Math.cos(t),s=Math.abs(Math.sin(t)),nw=W*c+H*s,nh=W*s+H*c,k=Math.max(nw/iw,nh/ih)*E.zo;
+  // el desplazamiento se limita en los ejes de la foto para que nunca quede un borde vacío
+  const ct=Math.cos(t),st=Math.sin(t);let x=E.x*W,y=E.y*H,u=x*ct+y*st,v=-x*st+y*ct;const mu=Math.max(0,(iw*k-nw)/2),mv=Math.max(0,(ih*k-nh)/2);u=Math.max(-mu,Math.min(mu,u));v=Math.max(-mv,Math.min(mv,v));x=u*ct-v*st;y=u*st+v*ct;E.x=x/W;E.y=y/H;return{t,k,x,y}};
+export const ePinta=(cv,W,H)=>{cv.width=W;cv.height=H;const g=cv.getContext('2d'),o=eGeo(W,H);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.translate(W/2+o.x,H/2+o.y);g.rotate(o.t+E.gi*Math.PI/2);g.scale(o.k,o.k);g.drawImage(E.im,-E.im.naturalWidth/2,-E.im.naturalHeight/2)};
+export const eMed=l=>E.ap?[l,Math.round(l*105/148)]:[Math.round(l*105/148),l];
+export const eDib=()=>{ePinta($('ecv'),...eMed(860));$('ezo').value=E.zo;$('ean').value=E.an;$('eor').replaceChildren(ic(E.ap?'rectangle-vertical':'rectangle-horizontal'),E.ap?'Hoja vertical':'Hoja apaisada')};
+export async function encuadrar(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch(e){URL.revokeObjectURL(u);throw e}
+  E={im,gi:0,an:0,zo:1,x:0,y:0,ap:im.naturalWidth>im.naturalHeight*1.05};eDib();$('enc').showModal();$('eok').focus({preventScroll:true});
+  const r=await new Promise(r=>{E.fin=r});let b=null;try{if(r==='si'){const c=document.createElement('canvas');ePinta(c,...eMed(LADO));b=await new Promise((s,j)=>c.toBlob(b=>b?s(b):j(new Error('foto')),'image/jpeg',.85))}else if(r==='todo')b=await chica(f)}finally{URL.revokeObjectURL(u);E=null}return b}
+export const eCierra=r=>{const f=E&&E.fin;$('enc').close();if(f)f(r)};
+
+export function inicia(){
+$('subir').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';foto(f)};
+L=$('libro');
+L.addEventListener('dragenter',e=>{if(trae(e)){dentro++;L.classList.add('cae')}});
+L.addEventListener('dragleave',e=>{if(trae(e)&&--dentro<=0){dentro=0;L.classList.remove('cae')}});
+addEventListener('dragover',e=>{if(trae(e))e.preventDefault()});
+addEventListener('drop',e=>{if(!trae(e))return;e.preventDefault();dentro=0;L.classList.remove('cae');if(L.contains(e.target))foto(e.dataTransfer.files[0])});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();foto(f)}});
+}
+
+export function inicia2(){
+$('eok').onclick=()=>eCierra('si');
+$('esi').onclick=()=>eCierra('todo');
+$('encx').onclick=()=>eCierra(null);
+$('enc').addEventListener('cancel',e=>{e.preventDefault();eCierra(null)});
+$('egi').onclick=()=>{E.gi=(E.gi+1)%4;E.x=E.y=0;eDib()};
+$('eor').onclick=()=>{E.ap=!E.ap;E.x=E.y=0;eDib()};
+$('ezo').oninput=e=>{E.zo=+e.target.value;eDib()};
+$('ean').oninput=e=>{E.an=+e.target.value;eDib()};
+{const C=$('ecv'),P=new Map;let d0=0,z0=1;const dist=()=>{const[a,b]=[...P.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+C.addEventListener('pointerdown',e=>{C.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){d0=dist();z0=E.zo}});
+C.addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a||!E)return;const b={x:e.clientX,y:e.clientY},r=C.getBoundingClientRect();P.set(e.pointerId,b);E.x+=(b.x-a.x)/r.width/P.size;E.y+=(b.y-a.y)/r.height/P.size;if(P.size===2)E.zo=Math.max(1,Math.min(4,z0*dist()/d0));eDib()});
+for(const t of['pointerup','pointercancel'])C.addEventListener(t,e=>P.delete(e.pointerId));
+C.addEventListener('wheel',e=>{e.preventDefault();E.zo=Math.max(1,Math.min(4,E.zo*Math.exp(-e.deltaY/600)));eDib()},{passive:false});
+C.addEventListener('keydown',e=>{const m={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(m){e.preventDefault();E.x+=m[0];E.y+=m[1];eDib()}})}
+}

@@ -4,7 +4,7 @@ Doce cuadernos, uno por mes. Un dibujo por día.
 
 **https://viejus.github.io/desafio-dibujo-2027/**
 
-Cada página trae siete ideas, una por categoría. Elegís una, dibujás en papel o digital y subís la foto. El progreso y las fotos quedan en el navegador de cada persona. Quien quiera puede crear una cuenta (email y contraseña) para tenerlos en varios dispositivos: se guardan en Supabase, con permisos para que cada cuenta vea solo lo suyo. La dirección y la clave `sb_publishable_` que aparecen en `index.html` son públicas por diseño.
+Cada página trae siete ideas, una por categoría. Elegís una, dibujás en papel o digital y subís la foto. El progreso y las fotos quedan en el navegador de cada persona. Quien quiera puede crear una cuenta (email y contraseña) para tenerlos en varios dispositivos: se guardan en Supabase, con permisos para que cada cuenta vea solo lo suyo. La dirección y la clave `sb_publishable_` que aparecen en `js/cuenta.js` son públicas por diseño.
 
 ## Publicarlo
 
@@ -18,7 +18,9 @@ Si el repositorio tiene otro nombre o está en otra cuenta, cambiá la direcció
 
 | Archivo | Qué es |
 | --- | --- |
-| `index.html` | Toda la app: estilos, ideas y código |
+| `index.html` | La página |
+| `estilos.css` | Los estilos |
+| `js/` | El código, en módulos por tema |
 | `sw.js` | Hace que funcione sin conexión |
 | `manifest.webmanifest`, `icono-*.png` | Para instalarla como app |
 | `vista-previa.jpg` | Imagen que aparece al compartir el link |

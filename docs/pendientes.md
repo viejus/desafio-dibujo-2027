@@ -10,17 +10,15 @@ Publicadas. El recupero por mail está probado contra el servidor real, y el có
 
 Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la contraseña de aplicación del Gmail de la app.
 
-## 2. Separar `index.html`
+## 2. Inicio más corto
 
-1.500 líneas y 280 KB en un archivo. Partirlo en módulos ES por tema, sin cambiar comportamiento y con las pruebas pasando en cada paso: ideas, estado y guardado, cuaderno, inicio y física, timer, copia de seguridad, cuenta y sincronización; estilos aparte. Se puede sin compilación, sumando los archivos nuevos a la lista de `sw.js`. Decidir con el dueño si vale la pena pasar a una herramienta de compilación.
-
-`RUTA` ya es un bloque aparte y puede ser su propio módulo. Las pruebas cambian la dirección de Supabase solo en `index.html`: si la cuenta se muda, ajustar `tests/conftest.py`.
+Lo que hoy va debajo de los 12 cuadernos pasa a un menú u otra sección (puede ser el perfil). La organización queda a criterio de Claude; proponerla antes de hacerla.
 
 ## 3. Verificar en dispositivos reales
 
 - [x] Crear cuenta y subir una foto desde iPhone, contra el servidor real
-- [ ] Ver esa foto en un segundo dispositivo
-- [ ] Recuperar la contraseña con el código, contra el servidor real
+- [x] Ver esa foto en un segundo dispositivo
+- [x] Recuperar la contraseña con el código por mail, contra el servidor real
 - [ ] Timer en iPhone: que la pantalla no se apague y que suene
 - [ ] Recordatorio en el calendario de Apple
 - [ ] Compartir una lámina a WhatsApp

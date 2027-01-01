@@ -31,13 +31,13 @@ def url():
             pass
 
         def do_GET(self):
-            if self.path.split('?')[0].split('#')[0] != '/':
+            if self.path.split('?')[0].split('#')[0] != '/js/cuenta.js':
                 return super().do_GET()
-            html, n = re.subn(r'https://[a-z]{20}\.supabase\.co', api, (RAIZ / 'index.html').read_text())
+            js, n = re.subn(r'https://[a-z]{20}\.supabase\.co', api, (RAIZ / 'js' / 'cuenta.js').read_text())
             assert n, 'no encontré la dirección de Supabase para reemplazarla'
-            b = html.encode()
+            b = js.encode()
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/javascript')
             self.send_header('Content-Length', str(len(b)))
             self.end_headers()
             self.wfile.write(b)
