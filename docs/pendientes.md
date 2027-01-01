@@ -4,7 +4,7 @@
 
 Publicadas. El recupero por mail está probado contra el servidor real, y el código confirma la cuenta.
 
-- [ ] Crear una cuenta desde cero en la app publicada
+- [x] Crear una cuenta desde cero en la app publicada
 - [ ] Agregar email a una cuenta con usuario
 - [ ] Que el mail no caiga en spam en otros correos (Outlook, Yahoo)
 
