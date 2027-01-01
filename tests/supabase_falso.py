@@ -54,6 +54,8 @@ class H(http.server.BaseHTTPRequestHandler):
     if 'grant_type=refresh' in p:
       u=B.rt.pop(J()['refresh_token'],None);return s.ses(u) if u in B.us else s.r(400,{})
     u=B.tk.get((s.headers.get('Authorization')or'')[7:])
+    # cuenta borrada desde el panel: el token todavía existe, pero la base y la función la rechazan
+    if u is not None and u not in B.us:return s.r(403,{'error_code':'user_not_found'}) if p=='/auth/v1/user' else s.r(409,{'code':'23503'})
     if u not in B.us:return s.r(401,{})
     i=B.us[u][1];T=B.pg.setdefault(i,{})
     if p.startswith('/auth/v1/logout'):
@@ -61,6 +63,7 @@ class H(http.server.BaseHTTPRequestHandler):
         a=s.headers['Authorization'][7:];B.tk={k:v for k,v in B.tk.items() if v!=u or k==a};B.rt={}
       return s.r(200,{})
     if p=='/auth/v1/user':
+      if m=='GET':return s.r(200,{'id':i})
       d=J()
       if 'password' in d:B.us[u]=(d['password'],i)
       else:

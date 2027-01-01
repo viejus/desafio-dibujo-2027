@@ -79,3 +79,12 @@ def test_cambiar_clave_y_borrar_piden_la_actual(abre, servidor):
     assert a.aviso() == 'Contraseña cambiada.'
     g.click('#ba-u'); g.click('[data-ir=borrar]'); g.fill('#bo-a', 'clave-nueva-2'); g.click('[data-v=borrar] .ir'); g.wait_for_timeout(2500)
     assert not servidor.us and not servidor.ft and a.hechas() == [] and g.is_visible('#ba-c')
+
+
+def test_cuenta_borrada_desde_otro_lado_cierra_la_sesion(abre, servidor):
+    a = abre(); g = a.g
+    a.dibuja(1); a.cuenta('maria', CLAVE, crear=True)
+    servidor.us.clear()
+    a.sincroniza()
+    assert 'Se cerró tu sesión' in a.aviso() and g.is_visible('#ba-c')
+    assert a.hechas() == ['1'], 'lo del dispositivo queda'
