@@ -237,3 +237,4 @@ html:not(.app) #ini{display:flex;flex-direction:column}#hoyh{display:none}#resta
 #der.noche :is(#top button,#subir):not(:disabled):hover,#der.noche #cron div button:hover{background:#ffffff26}
 @media(max-width:899px){#libro:has(>#der.noche){--pen:#fff;--ink:#fff;background:#151312;color:#fff}#libro:has(>#der.noche) #pie button{color:#fff}}
 @media(min-width:900px){#der.noche{background-color:#151312}#libro:has(>#der.noche) :is(#sig,#num){color:#fff}}
+#eme[aria-pressed=true]{background:#151312;color:#fff}#enc #eme:hover[aria-pressed=true]{background:#3b3633}

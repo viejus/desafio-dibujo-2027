@@ -4,7 +4,18 @@ import {D,st,count,idea,say,futuro,save} from './estado.js';
 import {esRes} from './cuaderno.js';
 import {foto0,cierre} from './logros.js';
 
-export async function chica(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const z=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*z);c.height=Math.round(i.naturalHeight*z);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+// «Mejorar»: empareja la luz del papel y estira el contraste. Todo en el dispositivo
+export function mejora(cv){const g=cv.getContext('2d'),W=cv.width,H=cv.height,im=g.getImageData(0,0,W,H),d=im.data,luz=i=>(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;
+  const corte=(h,q)=>{let n=0,t=h.reduce((a,b)=>a+b,0)*q;for(let v=0;v<256;v++)if((n+=h[v])>=t)return v;return 255};
+  // cuánta luz le llega a cada zona: lo más claro de cada celda
+  const C=8,celdas=Array.from({length:C*C},()=>new Uint32Array(256)),total=new Uint32Array(256);
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const v=luz((y*W+x)*4);celdas[(y*C/H|0)*C+(x*C/W|0)][v]++;total[v]++}
+  const papel=corte(total,.9)||1,luces=celdas.map(h=>Math.max(corte(h,.9),papel*.6,1));
+  const en=(x,y)=>{const u=Math.max(0,Math.min(C-1,x*C/W-.5)),v=Math.max(0,Math.min(C-1,y*C/H-.5)),i=u|0,j=v|0,a=u-i,b=v-j,c=(p,q)=>luces[Math.min(C-1,q)*C+Math.min(C-1,p)];return(c(i,j)*(1-a)+c(i+1,j)*a)*(1-b)+(c(i,j+1)*(1-a)+c(i+1,j+1)*a)*b};
+  const negro=Math.min(110,corte(total,.01)*255/papel),k=255/(245-negro);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,z=255/en(x,y);for(let c=0;c<3;c++)d[i+c]=(d[i+c]*z-negro)*k}
+  g.putImageData(im,0,0)}
+export async function chica(f,mej){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const z=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*z);c.height=Math.round(i.naturalHeight*z);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);if(mej)mejora(c);
   return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('foto')),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
 // soltar o pegar una imagen en cualquier parte de la ficha
 export const trae=e=>[...(e.dataTransfer?.types||[])].includes('Files');
@@ -24,12 +35,12 @@ export let E=null;
 export const eGeo=(W,H)=>{const t=E.an*Math.PI/180,q=E.gi%2,iw=q?E.im.naturalHeight:E.im.naturalWidth,ih=q?E.im.naturalWidth:E.im.naturalHeight,c=Math.cos(t),s=Math.abs(Math.sin(t)),nw=W*c+H*s,nh=W*s+H*c,k=Math.max(nw/iw,nh/ih)*E.zo;
   // el desplazamiento se limita en los ejes de la foto para que nunca quede un borde vacío
   const ct=Math.cos(t),st=Math.sin(t);let x=E.x*W,y=E.y*H,u=x*ct+y*st,v=-x*st+y*ct;const mu=Math.max(0,(iw*k-nw)/2),mv=Math.max(0,(ih*k-nh)/2);u=Math.max(-mu,Math.min(mu,u));v=Math.max(-mv,Math.min(mv,v));x=u*ct-v*st;y=u*st+v*ct;E.x=x/W;E.y=y/H;return{t,k,x,y}};
-export const ePinta=(cv,W,H)=>{cv.width=W;cv.height=H;const g=cv.getContext('2d'),o=eGeo(W,H);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.translate(W/2+o.x,H/2+o.y);g.rotate(o.t+E.gi*Math.PI/2);g.scale(o.k,o.k);g.drawImage(E.im,-E.im.naturalWidth/2,-E.im.naturalHeight/2)};
+export const ePinta=(cv,W,H)=>{cv.width=W;cv.height=H;const g=cv.getContext('2d'),o=eGeo(W,H);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.translate(W/2+o.x,H/2+o.y);g.rotate(o.t+E.gi*Math.PI/2);g.scale(o.k,o.k);g.drawImage(E.im,-E.im.naturalWidth/2,-E.im.naturalHeight/2);if(E.mej)mejora(cv)};
 export const eMed=l=>E.ap?[l,Math.round(l*105/148)]:[Math.round(l*105/148),l];
-export const eDib=()=>{ePinta($('ecv'),...eMed(860));$('ezo').value=E.zo;$('ean').value=E.an;$('eor').replaceChildren(ic(E.ap?'rectangle-vertical':'rectangle-horizontal'),E.ap?'Hoja vertical':'Hoja apaisada')};
+export const eDib=()=>{ePinta($('ecv'),...eMed(860));$('ezo').value=E.zo;$('ean').value=E.an;$('eme').ariaPressed=String(E.mej);$('eor').replaceChildren(ic(E.ap?'rectangle-vertical':'rectangle-horizontal'),E.ap?'Hoja vertical':'Hoja apaisada')};
 export async function encuadrar(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch(e){URL.revokeObjectURL(u);throw e}
-  E={im,gi:0,an:0,zo:1,x:0,y:0,ap:im.naturalWidth>im.naturalHeight*1.05};eDib();$('enc').showModal();$('eok').focus({preventScroll:true});
-  const r=await new Promise(r=>{E.fin=r});let b=null;try{if(r==='si'){const c=document.createElement('canvas');ePinta(c,...eMed(LADO));b=await new Promise((s,j)=>c.toBlob(b=>b?s(b):j(new Error('foto')),'image/jpeg',.85))}else if(r==='todo')b=await chica(f)}finally{URL.revokeObjectURL(u);E=null}return b}
+  E={im,gi:0,an:0,zo:1,x:0,y:0,mej:false,ap:im.naturalWidth>im.naturalHeight*1.05};eDib();$('enc').showModal();$('eok').focus({preventScroll:true});
+  const r=await new Promise(r=>{E.fin=r});let b=null;try{if(r==='si'){const c=document.createElement('canvas');ePinta(c,...eMed(LADO));b=await new Promise((s,j)=>c.toBlob(b=>b?s(b):j(new Error('foto')),'image/jpeg',.85))}else if(r==='todo')b=await chica(f,E.mej)}finally{URL.revokeObjectURL(u);E=null}return b}
 export const eCierra=r=>{const f=E&&E.fin;$('enc').close();if(f)f(r)};
 
 export function inicia(){
@@ -49,6 +60,7 @@ $('esi').onclick=()=>eCierra('todo');
 $('encx').onclick=()=>eCierra(null);
 $('enc').addEventListener('cancel',e=>{e.preventDefault();eCierra(null)});
 $('egi').onclick=()=>{E.gi=(E.gi+1)%4;E.x=E.y=0;eDib()};
+$('eme').onclick=()=>{E.mej=!E.mej;eDib()};
 $('eor').onclick=()=>{E.ap=!E.ap;E.x=E.y=0;eDib()};
 $('ezo').oninput=e=>{E.zo=+e.target.value;eDib()};
 $('ean').oninput=e=>{E.an=+e.target.value;eDib()};

@@ -1,0 +1,24 @@
+# un papel gris con una sombra de un lado y un trazo, como una foto del teléfono
+FOTO = """()=>new Promise(r=>{const c=document.createElement('canvas');c.width=600;c.height=846;const g=c.getContext('2d');
+  const s=g.createLinearGradient(0,0,600,0);s.addColorStop(0,'#c9c5bb');s.addColorStop(1,'#8d8a83');g.fillStyle=s;g.fillRect(0,0,600,846);
+  g.fillStyle='#4a4743';g.fillRect(100,400,400,30);r(c.toDataURL('image/png').split(',')[1])})"""
+LUZ = """()=>{const c=document.querySelector('#ecv'),g=c.getContext('2d'),w=c.width,h=c.height,v=(x,y)=>g.getImageData(x*w|0,y*h|0,1,1).data[0];
+  return[v(.1,.2),v(.9,.2),v(.5,.49)]}"""
+
+
+def test_mejorar_aclara_el_papel_y_conserva_el_trazo(abre):
+    import base64
+    d = abre(); g = d.g
+    d.pagina(3); g.click('#ops button:nth-child(1)'); g.wait_for_timeout(300)
+    g.set_input_files('#file', files=[{'name': 'f.png', 'mimeType': 'image/png', 'buffer': base64.b64decode(g.evaluate(FOTO))}])
+    g.wait_for_selector('#enc[open]'); g.wait_for_timeout(300)
+    antes = g.evaluate(LUZ)
+    g.click('#eme'); g.wait_for_timeout(300)
+    izq, der, trazo = g.evaluate(LUZ)
+    assert g.get_attribute('#eme', 'aria-pressed') == 'true'
+    assert izq > 235 and der > 235 and trazo < 110, (antes, izq, der, trazo)
+    g.click('#eme'); g.wait_for_timeout(300)
+    assert g.evaluate(LUZ) == antes
+    g.click('#eme'); g.click('#esi'); g.wait_for_timeout(900)
+    d.cierra_festejo()
+    assert d.hechas() == ['3F']
