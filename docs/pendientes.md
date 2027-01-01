@@ -10,11 +10,7 @@ Publicadas. El recupero por mail está probado contra el servidor real, y el có
 
 Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la contraseña de aplicación del Gmail de la app.
 
-## 2. Inicio más corto (en la rama, sin publicar)
-
-- [ ] Probar el menú «Más» en el teléfono y publicar.
-
-## 3. Verificar en dispositivos reales
+## 2. Verificar en dispositivos reales
 
 - [x] Crear cuenta y subir una foto desde iPhone, contra el servidor real
 - [x] Ver esa foto en un segundo dispositivo
@@ -27,7 +23,7 @@ Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la
 
 Límites de las direcciones: en iPhone un link abre Safari, no la app instalada (el progreso es otro), y la app instalada no muestra la dirección para copiarla.
 
-## 4. Después de unas semanas de uso
+## 3. Después de unas semanas de uso
 
 Solo si el grupo sigue dibujando:
 
