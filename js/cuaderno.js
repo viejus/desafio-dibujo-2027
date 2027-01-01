@@ -61,7 +61,7 @@ export const paso=(d,rapido)=>{let k=st.k,p=st.p+d;if(p<-1){if(--k<0)return;p=DI
   const abre=st.p===-1&&p===0,cierra=st.p===0&&p===-1;let hoja;
   if(abre&&!quieto()){limpiar();hoja=giro(st.k)}
   ir(k,p);if(quieto())return;
-  if(cierra)$('tapa').animate([{transformOrigin:'0 50%',transform:'perspective(1500px) rotateY(-96deg)'},{transformOrigin:'0 50%',transform:'none'}],{duration:480,easing:CURVA});
+  if(cierra)$('tapa').animate([{transformOrigin:'0 50%',transform:'perspective(1500px) rotateY(-90deg)'},{transformOrigin:'0 50%',transform:'none'}],{duration:480,easing:CURVA});
   if(hoja)abrir(hoja)};
 /* cuaderno abierto: la hoja que gira lleva adelante la página que se va y atrás la que llega. Lo que todavía no se destapó se queda como estaba */
 export const foto2=el=>{const c=el.cloneNode(true),r=getComputedStyle(document.documentElement);for(const x of['--c','--o','--claro'])c.style.setProperty(x,r.getPropertyValue(x));c.inert=true;c.setAttribute('aria-hidden','true');c.classList.remove('rueda','con');return c};
@@ -81,8 +81,8 @@ export function voltea(k,p,rapido,abreMes,demora=0){const k0=st.k,p0=st.p;if(k==
   P.animate([g(ini),g(-180-ini)],o).finished.then(()=>{if(fantasmas.includes(V))limpiar()},()=>{})}
 // la tapa gira sobre el lomo
 export const giro=k=>{const m=$('est').children[k].firstChild,c=$('tapa').cloneNode(false);c.hidden=false;c.innerHTML=cubierta(k,'tapa-g');c.classList.toggle('foto',m.classList.contains('foto'));c.classList.toggle('lista',m.classList.contains('lista'));c.style.cssText=`background-image:${m.style.backgroundImage||'none'};z-index:4;pointer-events:none`;c.inert=true;c.setAttribute('aria-hidden','true');return c};
-export const abrir=(hoja,demora=0)=>{fantasmas.push(hoja);$('libro').append(hoja);
-hoja.animate([{transformOrigin:'0 50%',transform:'perspective(1500px) rotateY(0deg)'},{transformOrigin:'0 50%',transform:'perspective(1500px) rotateY(-96deg)'}],{duration:480,delay:demora||0,easing:'cubic-bezier(.5,0,.3,1)',fill:'both'}).finished.then(()=>{if(fantasmas.includes(hoja))limpiar()},()=>{})};
+export const abrir=(hoja,demora=0)=>{fantasmas.push(hoja);hoja.style.backfaceVisibility='hidden';$('libro').append(hoja);
+hoja.animate([{transformOrigin:'0 50%',transform:'perspective(1500px) rotateY(0deg)'},{transformOrigin:'0 50%',transform:'perspective(1500px) rotateY(-90deg)'}],{duration:480,delay:demora||0,easing:'cubic-bezier(.5,0,.3,1)',fill:'both'}).finished.then(()=>{if(fantasmas.includes(hoja))limpiar()},()=>{})};
 // ir y volver son el mismo recorrido: la fila crece hasta ser la página, y la página se achica hasta ser la fila
 export const CURVA='cubic-bezier(.22,.9,.28,1)';
 export const VUELO={duration:400,delay:70,easing:CURVA,fill:'both'};

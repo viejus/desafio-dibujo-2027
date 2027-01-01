@@ -94,7 +94,7 @@ input::placeholder,textarea::placeholder{color:#5f5a55}
 @media(hover:hover){.caja button:not(:disabled):not(.main):hover{background:#15131217}.caja .main:hover{background:#3b3633}}
 #marco{display:grid;place-items:center;background:#e9e5dd;border-radius:10px;padding:12px;height:min(48svh,430px)}#marco canvas{max-width:100%;max-height:100%;min-height:0;background:#fff;box-shadow:0 0 0 2px #151312;border-radius:2px 8px 8px 2px;touch-action:none;cursor:grab}#marco canvas:active{cursor:grabbing}
 .des{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-top:14px;font-size:15px;font-weight:600}.des input{min-height:32px;padding:0;border:0;background:none;accent-color:#151312}
-#limg{display:block;width:auto;max-width:100%;max-height:min(56svh,560px);margin:auto;border-radius:6px;-webkit-touch-callout:default;user-select:auto}#lhint{margin-top:12px;font-weight:600;text-align:center}#lacc{justify-content:center;margin-top:14px}#lacc .main{margin:0}#lhint:empty{display:none}#lfirma{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:12px;font-size:15px;font-weight:600}
+#limg{display:block;width:auto;max-width:100%;max-height:calc(100svh - 240px);margin:auto;border-radius:6px;-webkit-touch-callout:default;user-select:auto}#lhint{margin-top:12px;font-weight:600;text-align:center}#lacc{justify-content:center;margin-top:14px}#lacc .main{margin:0}#lhint:empty{display:none}#lfirma{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:12px;font-size:15px;font-weight:600}
 #lamb{order:2;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:50%;margin-right:-14px}@media(hover:hover){#lamb:hover,.sua:hover{background:color-mix(in oklab,var(--ink) 14%,transparent)}}@media(max-width:679px){#lamb{display:none!important}}
 .sua{gap:8px}#ray{margin-top:10px!important}
 .faja{border-top:2px solid var(--ink)}.faja>div{max-width:1240px;margin:auto;padding:36px max(5vw,20px) 40px}.faja h2{margin-bottom:16px}.faja .row{margin-top:20px}
@@ -239,3 +239,4 @@ html:not(.app) #ini{display:flex;flex-direction:column}#hoyh{display:none}#resta
 @media(min-width:900px){#der.noche{background-color:#151312}#libro:has(>#der.noche) :is(#sig,#num){color:#fff}}
 #eme[aria-pressed=true]{background:#151312;color:#fff}#enc #eme:hover[aria-pressed=true]{background:#3b3633}
 @media(max-width:400px){#marco{height:38svh}}
+#lam{width:min(640px,100vw - 16px);padding:12px}#lam header{margin-bottom:8px}#lam h2{font-size:19px}#lam :is(#lacc,#lfirma){margin-top:10px}
