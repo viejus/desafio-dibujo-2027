@@ -29,13 +29,19 @@ export async function foto(f){if(!f||st.p<0||esRes(st.k,st.p)||!enApp()||documen
     if(await save(k,d=>{d.done[p]={at:d.done[p]?.at||Date.now(),photo:a.id}})){say(count(k)===DIAS(k)?'Foto guardada. Cuaderno completado.':'Foto guardada.');if(old)G.assets.delete(old).catch(()=>{});if(nuevo)cierre(k,p,antes)}
     else{G.assets.delete(a.id).catch(()=>{});say('No se pudo guardar la foto. Probá de nuevo.')}}
   catch(x){say('No se pudo subir la foto. Probá con otra o en JPG.')}}
-/* encuadre: la foto entra en una hoja A6, derecha y sin la mesa alrededor */
-export const LADO=1000;
+/* encuadre: la foto entra en una hoja A6, derecha y sin la mesa alrededor.
+   Alejando por debajo de 1 quedan partes vacías, que se llenan con la misma foto desenfocada */
+export const LADO=1000,ZMIN=.4,zom=z=>Math.max(ZMIN,Math.min(4,z));
+// desenfoque achicando y agrandando de a mitades: ctx.filter no anda en Safari
+function difusa(im){const paso=(o,w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(o,0,0,c.width,c.height);return c};
+  const W=im.naturalWidth,H=im.naturalHeight,z=24/Math.max(W,H);let c=paso(im,W>>1,H>>1);while(Math.max(c.width,c.height)>48)c=paso(c,c.width>>1,c.height>>1);c=paso(c,Math.round(W*z),Math.round(H*z));for(let i=0;i<4;i++)c=paso(c,c.width*2,c.height*2);return c}
 export let E=null;
-export const eGeo=(W,H)=>{const t=E.an*Math.PI/180,q=E.gi%2,iw=q?E.im.naturalHeight:E.im.naturalWidth,ih=q?E.im.naturalWidth:E.im.naturalHeight,c=Math.cos(t),s=Math.abs(Math.sin(t)),nw=W*c+H*s,nh=W*s+H*c,k=Math.max(nw/iw,nh/ih)*E.zo;
-  // el desplazamiento se limita en los ejes de la foto para que nunca quede un borde vacío
-  const ct=Math.cos(t),st=Math.sin(t);let x=E.x*W,y=E.y*H,u=x*ct+y*st,v=-x*st+y*ct;const mu=Math.max(0,(iw*k-nw)/2),mv=Math.max(0,(ih*k-nh)/2);u=Math.max(-mu,Math.min(mu,u));v=Math.max(-mv,Math.min(mv,v));x=u*ct-v*st;y=u*st+v*ct;E.x=x/W;E.y=y/H;return{t,k,x,y}};
-export const ePinta=(cv,W,H)=>{cv.width=W;cv.height=H;const g=cv.getContext('2d'),o=eGeo(W,H);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.translate(W/2+o.x,H/2+o.y);g.rotate(o.t+E.gi*Math.PI/2);g.scale(o.k,o.k);g.drawImage(E.im,-E.im.naturalWidth/2,-E.im.naturalHeight/2);if(E.mej)mejora(cv)};
+export const eGeo=(W,H)=>{const t=E.an*Math.PI/180,q=E.gi%2,iw=q?E.im.naturalHeight:E.im.naturalWidth,ih=q?E.im.naturalWidth:E.im.naturalHeight,c=Math.cos(t),s=Math.abs(Math.sin(t)),nw=W*c+H*s,nh=W*s+H*c,lleno=Math.max(nw/iw,nh/ih),k=lleno*E.zo;
+  // el desplazamiento se limita en los ejes de la foto: si cubre, no deja borde vacío; si es más chica, no se sale
+  const ct=Math.cos(t),st=Math.sin(t);let x=E.x*W,y=E.y*H,u=x*ct+y*st,v=-x*st+y*ct;const mu=Math.abs(iw*k-nw)/2,mv=Math.abs(ih*k-nh)/2;u=Math.max(-mu,Math.min(mu,u));v=Math.max(-mv,Math.min(mv,v));x=u*ct-v*st;y=u*st+v*ct;E.x=x/W;E.y=y/H;return{t,k,x,y,lleno}};
+export const ePinta=(cv,W,H)=>{cv.width=W;cv.height=H;const g=cv.getContext('2d'),o=eGeo(W,H);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';const a=o.t+E.gi*Math.PI/2,iw=E.im.naturalWidth,ih=E.im.naturalHeight;
+  if(E.zo<1){E.bo??=difusa(E.im);g.save();g.translate(W/2,H/2);g.rotate(a);g.scale(o.lleno*1.15,o.lleno*1.15);g.drawImage(E.bo,-iw/2,-ih/2,iw,ih);g.restore()}
+  g.translate(W/2+o.x,H/2+o.y);g.rotate(a);g.scale(o.k,o.k);g.drawImage(E.im,-E.im.naturalWidth/2,-E.im.naturalHeight/2);if(E.mej)mejora(cv)};
 export const eMed=l=>E.ap?[l,Math.round(l*105/148)]:[Math.round(l*105/148),l];
 export const eDib=()=>{ePinta($('ecv'),...eMed(860));$('ezo').value=E.zo;$('ean').value=E.an;$('eme').ariaPressed=String(E.mej);$('eor').replaceChildren(ic(E.ap?'rectangle-vertical':'rectangle-horizontal'),E.ap?'Hoja vertical':'Hoja apaisada')};
 export async function encuadrar(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch(e){URL.revokeObjectURL(u);throw e}
@@ -66,8 +72,8 @@ $('ezo').oninput=e=>{E.zo=+e.target.value;eDib()};
 $('ean').oninput=e=>{E.an=+e.target.value;eDib()};
 {const C=$('ecv'),P=new Map;let d0=0,z0=1;const dist=()=>{const[a,b]=[...P.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 C.addEventListener('pointerdown',e=>{C.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){d0=dist();z0=E.zo}});
-C.addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a||!E)return;const b={x:e.clientX,y:e.clientY},r=C.getBoundingClientRect();P.set(e.pointerId,b);E.x+=(b.x-a.x)/r.width/P.size;E.y+=(b.y-a.y)/r.height/P.size;if(P.size===2)E.zo=Math.max(1,Math.min(4,z0*dist()/d0));eDib()});
+C.addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a||!E)return;const b={x:e.clientX,y:e.clientY},r=C.getBoundingClientRect();P.set(e.pointerId,b);E.x+=(b.x-a.x)/r.width/P.size;E.y+=(b.y-a.y)/r.height/P.size;if(P.size===2)E.zo=zom(z0*dist()/d0);eDib()});
 for(const t of['pointerup','pointercancel'])C.addEventListener(t,e=>P.delete(e.pointerId));
-C.addEventListener('wheel',e=>{e.preventDefault();E.zo=Math.max(1,Math.min(4,E.zo*Math.exp(-e.deltaY/600)));eDib()},{passive:false});
+C.addEventListener('wheel',e=>{e.preventDefault();E.zo=zom(E.zo*Math.exp(-e.deltaY/600));eDib()},{passive:false});
 C.addEventListener('keydown',e=>{const m={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(m){e.preventDefault();E.x+=m[0];E.y+=m[1];eDib()}})}
 }

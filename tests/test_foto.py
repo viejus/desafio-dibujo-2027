@@ -22,3 +22,18 @@ def test_mejorar_aclara_el_papel_y_conserva_el_trazo(abre):
     g.click('#eme'); g.click('#esi'); g.wait_for_timeout(900)
     d.cierra_festejo()
     assert d.hechas() == ['3F']
+
+
+def test_alejar_llena_lo_vacio_y_borrar_entra_en_el_menu(abre):
+    import base64
+    d = abre(); g = d.g
+    d.pagina(3); g.click('#ops button:nth-child(1)'); g.wait_for_timeout(300)
+    g.set_input_files('#file', files=[{'name': 'f.png', 'mimeType': 'image/png', 'buffer': base64.b64decode(g.evaluate(FOTO))}])
+    g.wait_for_selector('#enc[open]'); g.wait_for_timeout(300)
+    g.eval_on_selector('#ezo', "e=>{e.value=.4;e.dispatchEvent(new Event('input'))}")
+    # la esquina queda fuera de la foto: tiene que haber desenfoque del papel gris, no blanco
+    assert g.evaluate("(()=>{const c=document.querySelector('#ecv');return c.getContext('2d').getImageData(4,4,1,1).data[0]})()") < 230
+    g.click('#eok'); g.wait_for_timeout(900)
+    d.cierra_festejo()
+    g.click('#mnu'); g.click('#listo'); g.wait_for_timeout(300)
+    assert g.evaluate("(()=>{const m=document.querySelector('#menu'),b=document.querySelector('#listo');return b.scrollWidth<=b.clientWidth&&b.getBoundingClientRect().right<=m.getBoundingClientRect().right&&m.getBoundingClientRect().left>=0})()")
