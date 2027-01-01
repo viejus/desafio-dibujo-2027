@@ -10,18 +10,13 @@ Publicadas. El recupero por mail está probado contra el servidor real, y el có
 
 Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la contraseña de aplicación del Gmail de la app.
 
-## 2. Días futuros cerrados (en la rama, sin publicar)
-
-- [ ] Probar en el teléfono y publicar.
-- No es un candado: las ideas están en el código público y la fecha es la del dispositivo.
-
-## 3. Separar `index.html`
+## 2. Separar `index.html`
 
 1.500 líneas y 280 KB en un archivo. Partirlo en módulos ES por tema, sin cambiar comportamiento y con las pruebas pasando en cada paso: ideas, estado y guardado, cuaderno, inicio y física, timer, copia de seguridad, cuenta y sincronización; estilos aparte. Se puede sin compilación, sumando los archivos nuevos a la lista de `sw.js`. Decidir con el dueño si vale la pena pasar a una herramienta de compilación.
 
 `RUTA` ya es un bloque aparte y puede ser su propio módulo. Las pruebas cambian la dirección de Supabase solo en `index.html`: si la cuenta se muda, ajustar `tests/conftest.py`.
 
-## 4. Verificar en dispositivos reales
+## 3. Verificar en dispositivos reales
 
 - [x] Crear cuenta y subir una foto desde iPhone, contra el servidor real
 - [ ] Ver esa foto en un segundo dispositivo
@@ -34,7 +29,7 @@ Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la
 
 Límites de las direcciones: en iPhone un link abre Safari, no la app instalada (el progreso es otro), y la app instalada no muestra la dirección para copiarla.
 
-## 5. Después de unas semanas de uso
+## 4. Después de unas semanas de uso
 
 Solo si el grupo sigue dibujando:
 
