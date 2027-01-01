@@ -223,7 +223,17 @@ html:not(.app) #ini{display:flex;flex-direction:column}#hoyh{display:none}#resta
 /* «Más» y sus hojas */
 #mas{width:44px;padding:0;border-color:transparent;border-radius:50%;flex:none}#bar nav #mas{padding:0}
 .hja{--bg:#fff}.hja p{margin:0}.hja .row{margin-top:16px}.hja .row .main{margin-left:0}
-#mml{display:grid}#mml button{justify-content:flex-start;gap:12px;min-height:52px;padding:10px 6px;border:0;border-top:1px solid #15131226;border-radius:0;font-size:18px;text-align:left}#mml button:first-child{border-top:0}
+#mml{display:grid}#mml button{position:relative;justify-content:flex-start;gap:12px;min-height:52px;padding:10px 8px;border:0;border-radius:10px;font-size:18px;text-align:left}
+#mml button~button::before{content:"";position:absolute;left:8px;right:8px;top:0;height:1px;background:#15131226}#mml button:focus-visible{outline-offset:-3px}
+#mml b{font:inherit}#mml small{display:block;margin-top:2px;font-size:14px;font-weight:400;line-height:1.35}#mml .ic{flex:none}
 #invl{width:100%;box-sizing:border-box;margin-top:8px}
 #dcomo ol{list-style:none;margin:0;padding:0}#dcomo li{padding:14px 0;border-top:1px solid #15131226}#dcomo li:first-child{border-top:0;padding-top:0}#dcomo li h2{font-size:21px;margin:0 0 4px}
 .vuelve #como{display:none}
+.hja #rech{appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151312' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+/* fantasía oscura: la única página negra. En el celular la hoja es todo el cuaderno */
+#der.noche{--pen:#fff;--ink:#fff;--btn:#fff;--btnt:#151312;color:#fff}
+#der.noche #menu{--pen:#151312;--ink:#151312;--btn:#151312;--btnt:#fff;color:#151312}
+#der.noche #subir{border-color:#ffffff80;background:#ffffff0d}
+#der.noche :is(#top button,#subir):not(:disabled):hover,#der.noche #cron div button:hover{background:#ffffff26}
+@media(max-width:899px){#libro:has(>#der.noche){--pen:#fff;--ink:#fff;background:#151312;color:#fff}#libro:has(>#der.noche) #pie button{color:#fff}}
+@media(min-width:900px){#der.noche{background-color:#151312}#libro:has(>#der.noche) :is(#sig,#num){color:#fff}}

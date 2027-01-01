@@ -1,7 +1,7 @@
 // Galería y buscador
 import {$,chip,DIAS} from './base.js';
 import {M,TOP,ficha} from './ideas.js';
-import {D,count,ten,idea} from './estado.js';
+import {futuro,D,count,ten,idea} from './estado.js';
 import {porTema} from './tapas.js';
 import {racha,enDias} from './racha.js';
 import {url,conFoto,verDibujos} from './visor.js';
@@ -22,7 +22,7 @@ $('gtod').onclick=()=>verDibujos(conFoto(),0);
 $('glam').onclick=()=>lamina('mes',mesG);
 $('q').oninput=()=>{$('qx').hidden=!$('q').value;const q=llano($('q').value.trim()),R=$('qr');if(q.length<2){R.replaceChildren();$('qn').textContent='';R.hidden=$('qn').hidden=true;return}
   IDX??=M.flatMap((_,k)=>Array.from({length:DIAS(k)},(_,p)=>ficha(k,p).slice(0,6).map((o,i)=>{const t=o.t+(i===4?': '+o.h.slice(10,-1):'');return{k,p,i,t,z:llano(t)}})).flat());
-  const X=IDX.filter(o=>o.z.includes(q)).sort((a,b)=>b.z.startsWith(q)-a.z.startsWith(q)||a.k-b.k||a.p-b.p);R.hidden=$('qn').hidden=false;$('qn').textContent=X.length?X.length>8?`${X.length} ideas. Se muestran las primeras 8.`:X.length===1?'1 idea.':`${X.length} ideas.`:'Ninguna idea con esas palabras.';
+  const X=IDX.filter(o=>o.z.includes(q)&&!futuro(o.k,o.p)).sort((a,b)=>b.z.startsWith(q)-a.z.startsWith(q)||a.k-b.k||a.p-b.p);R.hidden=$('qn').hidden=false;$('qn').textContent=X.length?X.length>8?`${X.length} ideas. Se muestran las primeras 8.`:X.length===1?'1 idea.':`${X.length} ideas.`:'Ninguna idea de los días abiertos con esas palabras.';
   R.replaceChildren(...X.slice(0,8).map(o=>{const l=document.createElement('li'),b=document.createElement('button'),d=document.createElement('span'),s=document.createElement('small');s.textContent=`${TOP[o.i][0]}, ${o.p+1} de ${M[o.k].n.toLowerCase()}`;d.append(o.t,s);b.append(chip(o.i),d);b.onclick=()=>entrar(o.k,o.p);l.append(b);return l}))};
 $('qx').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
 $('q').onkeydown=e=>{if(e.key==='Escape'&&$('q').value){e.preventDefault();$('qx').click()}};

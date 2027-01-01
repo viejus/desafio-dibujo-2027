@@ -30,5 +30,5 @@ di();addEventListener('resize',di);$('cox').oninput=()=>$('coe').textContent='';
 $('cof').onchange=()=>$('cox').placeholder={'Algo no anda':'Qué pasó y en qué pantalla','Una idea':'Qué agregarías, sacarías o cambiarías'}[$('cof').elements.cot.value]||'';
 $('cof').onsubmit=e=>{e.preventDefault();if(!hay())return;const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(ar());a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 $('cob').onclick=async()=>{if(!hay())return;try{await navigator.clipboard.writeText(ar());$('coe').textContent='Comentario copiado.'}catch(e){$('coe').textContent='No se pudo copiar. Seleccioná el texto a mano.'}}}
-$('invb').onclick=async()=>{const t=$('invb').lastElementChild;try{await navigator.clipboard.writeText(LINK);t.textContent='Link copiado';clearTimeout(t.t);t.t=setTimeout(()=>t.textContent='Invitar a dibujar',2500)}catch(e){$('invl').value=LINK;$('invl').hidden=false;$('invl').focus();$('invl').select()}};
+$('invb').onclick=async()=>{const t=$('invb').querySelector('b');try{await navigator.clipboard.writeText(LINK);t.textContent='Link copiado';clearTimeout(t.t);t.t=setTimeout(()=>t.textContent='Invitar a dibujar',2500)}catch(e){$('invl').value=LINK;$('invl').hidden=false;$('invl').focus();$('invl').select()}};
 }

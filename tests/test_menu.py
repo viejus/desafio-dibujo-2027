@@ -1,4 +1,4 @@
-import pytest
+from datetime import datetime
 
 
 def test_mas_abre_cada_hoja_y_atras_vuelve(abre):
@@ -28,3 +28,23 @@ def test_la_copia_desde_el_festejo_abre_la_hoja(abre):
     g.evaluate("document.querySelector('#hecr button').click()"); g.wait_for_timeout(800)
     assert g.is_visible('#dcopia') and g.input_value('#coma').startswith('DIBUJO2027-')
     assert not d.en_cuaderno()
+
+
+def test_el_buscador_no_adelanta_ideas(abre):
+    g = abre(hora=datetime(2027, 1, 5, 12)).g
+    g.fill('#q', 'de'); g.clock.run_for(500)
+    dias = g.evaluate("[...document.querySelectorAll('#qr small')].map(s=>s.textContent)")
+    assert dias and all(t.endswith('de enero') and int(t.split(', ')[1].split()[0]) <= 5 for t in dias), dias
+
+
+def test_solo_fantasia_oscura_va_en_negro(abre):
+    for ancho in (390, 1280):
+        d = abre(ancho=ancho); g = d.g
+        d.pagina(3)
+        # en pantalla el orden es Técnico, Objeto, Personaje, Lugar, Bicho, Fantasía oscura, Tema libre
+        g.click('#ops button:nth-child(6)'); g.wait_for_timeout(600)
+        assert g.inner_text('#tema').strip() == 'Fantasía oscura'
+        donde = '#der' if ancho > 900 else '#libro'
+        assert g.eval_on_selector(donde, 'e=>getComputedStyle(e).backgroundColor') == 'rgb(21, 19, 18)'
+        g.click('#sig'); g.wait_for_timeout(600)
+        assert g.eval_on_selector(donde, 'e=>getComputedStyle(e).backgroundColor') != 'rgb(21, 19, 18)'
