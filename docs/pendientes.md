@@ -1,15 +1,14 @@
 # Pendientes
 
-## 1. Cuentas con email: configurar, probar y publicar
+## 1. Terminar de probar las cuentas con email
 
-El código está en la rama y pasa las pruebas contra el Supabase falso. **No va a `main` hasta completar esto**: sin la configuración, crear cuenta deja de andar.
+Publicadas. El recupero por mail está probado contra el servidor real, y el código confirma la cuenta.
 
-- [ ] SMTP en Supabase (Gmail propio de la app, `smtp.gmail.com`, puerto 465). La contraseña de aplicación va solo ahí
-- [ ] Plantillas "Reset password" y "Change email address" con `{{ .Token }}` en el texto
-- [ ] "Confirm email" prendido, "Secure email change" apagado
-- [x] Desplegar la función `cuenta` (versión 3, sirve también para la app publicada)
-- [ ] Probar contra el servidor real. Sin verificar: que el código de recuperación confirme una cuenta recién creada
-- [ ] No probar "Agregar email" con una cuenta que se use: después la app publicada no la deja entrar hasta que salga esta versión
+- [ ] Crear una cuenta desde cero en la app publicada
+- [ ] Agregar email a una cuenta con usuario
+- [ ] Que el mail no caiga en spam en otros correos (Outlook, Yahoo)
+
+Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la contraseña de aplicación del Gmail de la app.
 
 ## 2. Días futuros cerrados
 
