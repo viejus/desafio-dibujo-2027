@@ -77,6 +77,8 @@ export function voltea(k,p,rapido,abreMes,demora=0){const k0=st.k,p0=st.p;if(k==
   else{A.append(vd);B.append(foto2($('izq')));fija(vi,'')}
   A.append(som[0]);B.append(som[1]);P.append(A,B);V.append(P);L.append(V);fantasmas.push(V);
   const g=x=>({transform:`perspective(2600px) rotateY(${x}deg)`}),o={duration:abre||cierra?720:620,delay:demora,easing:'cubic-bezier(.45,.05,.25,1)',fill:'both'},ini=atras?-180:0;
+  // y además la cara de atrás se esconde a mitad de giro: en Safari no alcanza con backface-visibility
+  [A,B].forEach((c,j)=>{const a=(j===0)!==atras?'visible':'hidden',b=a==='visible'?'hidden':'visible';c.animate([{visibility:a},{visibility:a,offset:.5},{visibility:b,offset:.5},{visibility:b}],o)});
   som.forEach(u=>u.animate([{opacity:0},{opacity:.22},{opacity:0}],o));if(abre)L.animate([{translate:'-25% 0'},{translate:'0 0'}],o);if(cierra)L.animate([{translate:'0 0'},{translate:'-25% 0'}],o);
   P.animate([g(ini),g(-180-ini)],o).finished.then(()=>{if(fantasmas.includes(V))limpiar()},()=>{})}
 // la tapa gira sobre el lomo

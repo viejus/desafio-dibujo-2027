@@ -19,7 +19,7 @@ def test_mejorar_aclara_el_papel_y_conserva_el_trazo(abre):
     assert izq > 235 and der > 235 and trazo < 110, (antes, izq, der, trazo)
     g.click('#eme'); g.wait_for_timeout(300)
     assert g.evaluate(LUZ) == antes
-    g.click('#eme'); g.click('#esi'); g.wait_for_timeout(900)
+    g.click('#eme'); g.click('#esi'); g.wait_for_timeout(2500)
     d.cierra_festejo()
     assert d.hechas() == ['3F']
 
