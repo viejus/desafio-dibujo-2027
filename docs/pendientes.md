@@ -10,12 +10,6 @@ Publicadas. El recupero por mail está probado contra el servidor real, y el có
 
 Si dejan de llegar los códigos, mirar los registros de Auth: el error 535 es la contraseña de aplicación del Gmail de la app.
 
-## Revisar con IA (en la rama, sin publicar)
-
-- [ ] Cargar el secreto `ANTHROPIC_API_KEY` en Supabase, con un límite de gasto en la consola de Anthropic
-- [ ] Desplegar la función `revisar` y publicar
-- [ ] Probarla con un dibujo real: nunca se llamó a la API de verdad
-
 ## 2. Verificar en dispositivos reales
 
 - [x] Crear cuenta y subir una foto desde iPhone, contra el servidor real

@@ -105,8 +105,6 @@ const vacia=async()=>{const l=Object.keys(fotos);await quieta();N=null;const s0=
 $('cuo').onclick=async()=>{const b=$('cuo'),t=b.children[1];if(b.disabled)return;b.disabled=true;t.textContent='Guardando antes de salir…';const ok=await sinc();b.disabled=false;t.textContent='Cerrar sesión';if(!S){cierra();return}if(!ok||falta){$('cus').textContent='Todavía hay cosas sin guardar en la cuenta. Conectate y probá de nuevo.';return}const k=S.at;cierra();await vacia();pide('/auth/v1/logout?scope=local',{method:'POST',headers:{Authorization:'Bearer '+k}}).catch(()=>{});tosta('Cerraste la sesión. Tu progreso quedó en la cuenta.')};
 addEventListener('online',()=>sinc());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ult>3e4)sinc()});
 return{set s(v){N=v},cambio(){if(!S||!N||propio)return;if(corre){otra=true;return}clearTimeout(espera);espera=setTimeout(sinc,2000)},arranca(){pinta();sinc()},get dentro(){return!!S},abre,
-  // la foto tiene que estar en la cuenta antes de pedir que la miren
-  async revisar(foto,consigna){await sinc();return(await con('/functions/v1/revisar',{...js({foto,consigna}),t:90000})).json()},
   // abre la pantalla que pide la dirección; con sesión, las de entrar llevan a la cuenta
   ruta(v){if(!G.ready||!G.assets){abre(v);return}otro=null;muestra(S&&['crear','entrar','olvide','codviejo'].includes(v)?'cuenta':v)}}})();
 }

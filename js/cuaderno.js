@@ -11,7 +11,6 @@ import {foto0,cierre} from './logros.js';
 import {portada,cuenta} from './inicio.js';
 import {cronFila} from './timer.js';
 import {RUTA} from './rutas.js';
-import {NU} from './cuenta.js';
 
 export let muroK=-1;
 export let tapaK=-1;
@@ -34,7 +33,7 @@ export function draw(){
   else{const x7=ficha(k,p);sinAro();$('ops').dataset.f=k+'-'+p;$('ops').replaceChildren(...ORDEN.map(i=>{const o=x7[i],b=document.createElement('button'),c=(b.style.setProperty('--t',TOP[i][1]),chip(i)),d=document.createElement('span'),s=document.createElement('small'),t=document.createElement('b');s.textContent=TOP[i][0];t.textContent=titulo(i,o);d.append(s,t);b.append(c,d);b.disabled=!G.ready;b.onclick=()=>elegir(k,p,i,b);return b}))}
   if(p>=0&&!RS&&$('ops').dataset.f===k+'-'+p)[...$('ops').children].forEach((b,j)=>{const e=!!x&&ORDEN[j]===x.i;b.disabled=!G.ready||!!h&&!e;b.classList.toggle('ele',e);b.ariaPressed=x?String(e):null});
   $('azar').hidden=!!h;$('regla').textContent=h?'Categorías':x?'Podés cambiar de categoría':'Elegí una categoría';$('azar').disabled=!G.ready;
-  const ph=!!(h&&h.photo);$('cambiar').hidden=!ph||!G.assets;$('cdia').hidden=!ph;{const{s,h:y}=racha();$('ayer').hidden=!puedeAyer(h,s,y);$('ayer').disabled=!G.ready||busy;$('ayer').replaceChildren(ic('history'),h&&h.ay?'Lo hice hoy':'Lo hice ayer')}{const v=!count(k),t=`Lámina de ${m.n.toLowerCase()}`;$('lamb').hidden=v;$('lamb').ariaLabel=$('lamb').title=t}$('revi').hidden=!ph||!NU?.dentro||idea(k,p)?.i===6;$('revi').replaceChildren(ic('eye'),st.ia?'Tocá otra vez: va a Anthropic':'Revisar con IA');$('listo').replaceChildren(ic(ph?'trash-2':h?'undo-2':'circle-check'),ph?(st.sure?'Tocá otra vez para borrar':'Quitar foto'):h?'Desmarcar':'Marcar sin foto');$('sig').className=h?'main':'';$('ant').disabled=!k&&p<0;$('ant').ariaLabel=$('ant').title=p===0?'Tapa':'Página anterior';$('sig').ariaLabel=$('sig').title=p<0?'Abrir el cuaderno':RS?'Cuaderno siguiente':p===DIAS(k)-1?'Resumen del mes':'Página siguiente';$('sig').disabled=k===11&&p===31;
+  const ph=!!(h&&h.photo);$('cambiar').hidden=!ph||!G.assets;$('cdia').hidden=!ph;{const{s,h:y}=racha();$('ayer').hidden=!puedeAyer(h,s,y);$('ayer').disabled=!G.ready||busy;$('ayer').replaceChildren(ic('history'),h&&h.ay?'Lo hice hoy':'Lo hice ayer')}{const v=!count(k),t=`Lámina de ${m.n.toLowerCase()}`;$('lamb').hidden=v;$('lamb').ariaLabel=$('lamb').title=t}$('listo').replaceChildren(ic(ph?'trash-2':h?'undo-2':'circle-check'),ph?(st.sure?'Tocá otra vez para borrar':'Quitar foto'):h?'Desmarcar':'Marcar sin foto');$('sig').className=h?'main':'';$('ant').disabled=!k&&p<0;$('ant').ariaLabel=$('ant').title=p===0?'Tapa':'Página anterior';$('sig').ariaLabel=$('sig').title=p<0?'Abrir el cuaderno':RS?'Cuaderno siguiente':p===DIAS(k)-1?'Resumen del mes':'Página siguiente';$('sig').disabled=k===11&&p===31;
   $('listo').disabled=!G.ready||busy;
   $('img').hidden=!(h&&h.photo);if(h&&h.photo){const u=fotos[h.photo]||'';if($('img').getAttribute('src')!==u)$('img').src=u}
   $('subir').hidden=!G.assets||!G.ready||ph;$('subt').textContent=matchMedia('(hover:hover)').matches?'Arrastrá tu dibujo acá o hacé clic para elegirlo':'Subir tu dibujo, en foto o imagen';
@@ -47,9 +46,9 @@ export function draw(){
   tapar(k,p);portada();cuenta();cronFila();RUTA.anota();document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
   const ok=/^https:\/\//.test(d.board);$('tabt').textContent=$('tabb').ariaLabel=$('tabb').title=`Tablero de ${m.n.toLowerCase()}`;$('tabb').classList.toggle('si',ok);if(d.board!==st.tv){if($('tab').value===(st.tv||''))$('tab').value=d.board;st.tv=d.board}if(ok)$('atab').href=d.board;campo();
 }
-export function ir(k,p,top){st.sure=st.ia=false;st.dejada=null;st.quitado=null;limpiar();$('menu').hidden=true;$('mnu').setAttribute('aria-expanded',false);st.nav=true;const ch=k!==st.k;st.k=k;st.p=p;if(ch){$('tab').value=st.tv=D[k].board;$('tabn').textContent=''}say('');draw();if(top)$('hoy').scrollIntoView({block:'start'})}
+export function ir(k,p,top){st.sure=false;st.dejada=null;st.quitado=null;limpiar();$('menu').hidden=true;$('mnu').setAttribute('aria-expanded',false);st.nav=true;const ch=k!==st.k;st.k=k;st.p=p;if(ch){$('tab').value=st.tv=D[k].board;$('tabn').textContent=''}say('');draw();if(top)$('hoy').scrollIntoView({block:'start'})}
 // menú de la hoja
-export const menu=(ab,foco)=>{$('menu').hidden=!ab;$('mnu').setAttribute('aria-expanded',ab);if(ab)[$('cambiar'),$('cdia'),$('revi'),$('ayer'),$('listo')].find(b=>!b.hidden).focus();else{if(st.sure||st.ia){st.sure=st.ia=false;draw()}if(foco)$('mnu').focus()}};
+export const menu=(ab,foco)=>{$('menu').hidden=!ab;$('mnu').setAttribute('aria-expanded',ab);if(ab)[$('cambiar'),$('cdia'),$('ayer'),$('listo')].find(b=>!b.hidden).focus();else{if(st.sure){st.sure=false;draw()}if(foco)$('mnu').focus()}};
 // flechas: página por página, y siguen al cuaderno de al lado
 // última hoja del cuaderno: p = cantidad de días del mes
 export const esRes=(k,p)=>p===DIAS(k);
@@ -136,13 +135,7 @@ export function inicia(){
 $('mnu').onclick=()=>menu($('menu').hidden,true);
 $('cambiar').onclick=()=>{menu(false);$('file').click()};
 addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!$('mbox').contains(e.target))menu(false)});
-$('mbox').onkeydown=e=>{if($('menu').hidden)return;if(e.key==='Escape')menu(false,true);if(/^Arrow/.test(e.key)){e.preventDefault();e.stopPropagation();const L=[$('cambiar'),$('cdia'),$('revi'),$('ayer'),$('listo')].filter(b=>!b.hidden);L[(L.indexOf(document.activeElement)+1)%L.length].focus()}if(e.key==='Tab')menu(false)};
-const NOIA={red:'No hay conexión. Probá de nuevo.',limite:'Llegaste al máximo de revisiones de hoy.',foto:'La foto todavía no está guardada en tu cuenta. Probá en un rato.'};
-$('revi').onclick=async()=>{const{k,p}=st,foto=D[k].done[p]?.photo,x=idea(k,p);if(!foto||!x)return;
-  if(!st.ia){st.ia=true;draw();return}
-  const consigna=`${TOP[x.i][0]}: ${x.t}. ${$('idea').textContent}`;menu(false,true);say('Revisando el dibujo…');
-  let t;try{const r=await NU.revisar(foto,consigna);t=`${r.cumple?'Tiene que ver con la consigna.':'No parece tener que ver con la consigna.'} Se ve: ${r.se_ve}`}catch(e){t=NOIA[e.d?.error||(e.c==='red'&&'red')]||'No se pudo revisar el dibujo. Probá más tarde.'}
-  if(st.k===k&&st.p===p&&D[k].done[p]?.photo===foto)say(t)};
+$('mbox').onkeydown=e=>{if($('menu').hidden)return;if(e.key==='Escape')menu(false,true);if(/^Arrow/.test(e.key)){e.preventDefault();e.stopPropagation();const L=[$('cambiar'),$('cdia'),$('ayer'),$('listo')].filter(b=>!b.hidden);L[(L.indexOf(document.activeElement)+1)%L.length].focus()}if(e.key==='Tab')menu(false)};
 $('listo').onclick=async()=>{const{k,p}=st,h=D[k].done[p],before=ten(),antes=foto0();
   if(h&&h.photo&&!st.sure){st.sure=true;draw();return}
   st.sure=false;menu(false,true);

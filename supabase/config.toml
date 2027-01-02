@@ -3,7 +3,3 @@ project_id = "ifjkbcqrzaggpnrblbat"
 # verifica la sesión adentro: "crear" y "recuperar" son públicas
 [functions.cuenta]
 verify_jwt = false
-
-# verifica la sesión adentro, como "cuenta"
-[functions.revisar]
-verify_jwt = false

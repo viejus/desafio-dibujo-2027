@@ -26,7 +26,6 @@ Las pruebas usan un Supabase falso (`tests/supabase_falso.py`). Desde `localhost
 - `js/`: módulos ES. `main.js` (arranque), `base`, `ideas`, `estado`, `cuaderno`, `tapas`, `racha`, `visor`, `foto`, `tablero`, `lamina`, `galeria`, `copia`, `ajustes`, `pila`, `logros`, `inicio`, `timer`, `cuenta`, `rutas`.
 - `sw.js`: uso sin conexión. La página, los estilos y `js/` van juntos, primero a la red (lista `CODIGO`: **un módulo nuevo se agrega ahí**). Lo demás sale de la caché: si cambiás una fuente o un ícono, subí el número de `V`.
 - `supabase/migrations/`, `supabase/functions/cuenta/`: copia de lo que está en producción.
-- `supabase/functions/revisar/`: «Revisar con IA» (solo con cuenta y a pedido; manda la foto a Anthropic, 5 por día por cuenta). Necesita el secreto `ANTHROPIC_API_KEY`.
 - `recordatorios/*.ics`: avisos para el calendario de Apple, uno por media hora.
 
 ## Cómo está armado el código
