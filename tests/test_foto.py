@@ -37,3 +37,16 @@ def test_alejar_llena_lo_vacio_y_borrar_entra_en_el_menu(abre):
     d.cierra_festejo()
     g.click('#mnu'); g.click('#listo'); g.wait_for_timeout(300)
     assert g.evaluate("(()=>{const m=document.querySelector('#menu'),b=document.querySelector('#listo');return b.scrollWidth<=b.clientWidth&&b.getBoundingClientRect().right<=m.getBoundingClientRect().right&&m.getBoundingClientRect().left>=0})()")
+
+
+def test_dibujo_vertical_se_ve_entero_en_la_hoja_y_en_grande(abre):
+    import base64
+    d = abre(ancho=1280); g = d.g
+    d.pagina(3); g.click('#ops button:nth-child(1)'); g.wait_for_timeout(300)
+    g.set_input_files('#file', files=[{'name': 'f.png', 'mimeType': 'image/png', 'buffer': base64.b64decode(g.evaluate(FOTO))}])
+    g.wait_for_selector('#enc[open]'); g.click('#eok'); g.wait_for_timeout(900)
+    d.cierra_festejo()
+    assert g.evaluate("getComputedStyle(document.querySelector('#img')).objectFit") == 'contain'
+    g.click('#ver'); g.wait_for_timeout(600)
+    alto, cabe = g.evaluate("[document.querySelector('#tira img').getBoundingClientRect().height,document.querySelector('#tira').clientHeight]")
+    assert alto <= cabe + 1
