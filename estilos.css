@@ -242,3 +242,10 @@ html:not(.app) #ini{display:flex;flex-direction:column}#hoyh{display:none}#resta
 @media(max-width:400px){#marco{height:38svh}}
 #lam{width:min(640px,100vw - 16px);padding:12px}#lam header{margin-bottom:8px}#lam h2{font-size:19px}#lam :is(#lacc,#lfirma){margin-top:10px}
 @media(min-width:700px) and (min-height:800px){#enc{width:min(680px,100vw - 32px)}#enc #marco{height:min(56svh,720px)}}
+/* los links de afuera, como botones chicos; el área de toque se agranda sin que se vea */
+#links{gap:12px 8px;margin:2px 0}
+#links a{position:relative;min-height:32px;padding:0 10px;gap:6px;font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--pen);border-radius:8px}
+#links a::after{content:"";position:absolute;inset:-7px 0}
+#links .ic{width:14px;height:14px}
+#links a:hover{background:#15131217}
+#der.noche #links a:hover{background:#ffffff24}
