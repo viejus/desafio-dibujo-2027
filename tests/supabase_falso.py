@@ -1,7 +1,7 @@
 """Imita lo que la app usa de Supabase: cuentas, tabla donde gana la edición más nueva y fotos por carpeta."""
 import http.server,json,re,threading,time,secrets
 class M:
-  def __init__(s):s.us={};s.tk={};s.rt={};s.pg={};s.ft={};s.caido=False;s.cod={};s.log=[];s.otp={};s.nom={};s.cambio={}
+  def __init__(s):s.us={};s.tk={};s.rt={};s.pg={};s.ft={};s.caido=False;s.cod={};s.log=[];s.otp={};s.rev=[];s.nom={};s.cambio={}
 B=M()
 class H(http.server.BaseHTTPRequestHandler):
   protocol_version='HTTP/1.1'
@@ -18,6 +18,12 @@ class H(http.server.BaseHTTPRequestHandler):
     if B.caido:return s.r(503,{})
     if not s.headers.get('apikey'):return s.r(401,{})
     J=lambda:json.loads(b)
+    if p=='/functions/v1/revisar':
+      u=B.tk.get((s.headers.get('Authorization')or'')[7:])
+      if u not in B.us:return s.r(401,{'error':'sesion'})
+      d=J();x=f"{B.us[u][1]}/{d['foto']}.jpg"
+      if x not in B.ft:return s.r(404,{'error':'foto'})
+      B.rev.append(d['consigna']);return s.r(200,{'cumple':False,'se_ve':'una canilla.'}) if len(B.rev)<2 else s.r(429,{'error':'limite'})
     if p=='/functions/v1/cuenta':
       d=J();E=lambda n:n+'@cuentas.viejus.github.io'
       nc=lambda e:B.cod.__setitem__(e,secrets.token_hex(8).upper()) or '-'.join(re.findall('.{4}',B.cod[e]))
