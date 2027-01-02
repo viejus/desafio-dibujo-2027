@@ -140,12 +140,15 @@ export const EXTRA=[['Acordeón','Apicultor','Embarcadero','Pez volador','Cuadr�
 ['Molinillo de café','Árbitra de ajedrez','Lavadero de autos','Bagre','Humo y niebla|chimenea','Jardín de manos|Se riega con anillos.|hand sculpture|hands growing from ground'],
 ['Farolito de papel','Cocinero flambeando','Mirador','Gusano de seda','Dibujo de memoria|tu cocina','Calabaza con testamento|Le dejó todo al gato.|carved pumpkin|evil pumpkin'],
 ['Yunque','Guardavidas','Aduana','Hormiga voladora','Un mismo ojo en ocho tamaños|tu ojo','Reloj que adelanta muertes|Hoy marca mañana.|grandfather clock|cursed clock']];
+// referencia de animales por ángulo de la cabeza: en Bicho, salvo invertebrados y extintos
+const ANIMALES='https://x6ud.github.io/#/',SIN=new Set('Hormiga con carga;Escarabajo;Mosca;Mantis religiosa;Abeja;Avispa;Libélula;Grillo;Langosta;Mariposa;Polilla;Cucaracha;Vaquita de San Antonio;Oruga;Ciempiés;Milpiés;Bicho bolita;Mosquito, engordado;Pulga;Garrapata;Araña saltarina;Tarántula;Escorpión;Bicho palo;Luciérnaga;Chicharra;Tijereta;Chinche;Gorgojo;Alacrán con crías;Pulpo;Medusa;Cangrejo;Langosta de mar;Estrella de mar;Erizo de mar;Calamar;Camarón;Almeja;Nautilo;Polilla esfinge;Caracol de noche;Pulpo cocinando;Caracol apurado;Gusano de seda;Hormiga voladora;Tiranosaurio;Triceratops;Estegosaurio;Velociraptor;Pterodáctilo;Diplodocus;Mamut;Tigre dientes de sable;Trilobite;Anquilosaurio;Espinosaurio;Gliptodonte;Megaterio;Dodo;Arqueoptérix;Plesiosaurio;Megalodón;Paquicefalosaurio;Rinoceronte lanudo;Amonite;Celacanto;Parasaurolofus;Giganotosaurio;Ave del terror;Iguanodonte;Dimetrodon;Carnotauro;Ictiosaurio;Libélula gigante prehistórica;Bebé dinosaurio'.split(';'));
+const bicho=(t,f)=>{if(!SIN.has(t))f.l.push(['Cabeza por ángulo',ANIMALES]);return f};
 // una ficha por día, atada a cuaderno y página: igual para todos y sin repetir en el año
 export function ficha(k,p){let o,pe,l,b,e,x,F;
   if(p<30){const n=k*30+p,c=Math.floor(n/12),A=(f,d)=>MAZO[f][(n+d)%12][c],T=MAZO.tecnico[n%36];o=A('objeto',0);pe=A('personaje',5);l=A('lugar',3);b=A('bicho',7);e=T.e;x=T.x[Math.floor(n/36)];F=M[n%12].p[c]}
   else{let t,f;[o,pe,l,b,t,f]=EXTRA[[0,2,4,6,7,9,11].indexOf(k)];[e,x]=t.split('|');f=f.split('|');F={t:f[0],h:f[1],r:f[2],q:f[3]}}
   const simple=t=>({t,l:[['Foto de referencia',t+' foto'],['Dibujado por otros',t+' dibujo']]});
-  return[simple(o),simple(pe),simple(l),simple(b),{t:e,h:'Con esto: '+x+'.',d:TEC[e],l:[['Cómo se hace','dibujo '+e+' tutorial'],['Referencia',x+' referencia dibujo']]},
+  return[simple(o),simple(pe),simple(l),bicho(b,simple(b)),{t:e,h:'Con esto: '+x+'.',d:TEC[e],l:[['Cómo se hace','dibujo '+e+' tutorial'],['Referencia',x+' referencia dibujo']]},
     fant(F),{t:'Lo que quieras',l:[['Abrir Pinterest','']]}]}
 export const fant=x=>({t:x.t,h:x.h,l:[['Referencia real',(x.r||x.q)+' reference'],['En fantasía oscura',x.q+' dark fantasy art']]});
 

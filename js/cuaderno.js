@@ -37,7 +37,7 @@ export function draw(){
   $('listo').disabled=!G.ready||busy;
   $('img').hidden=!(h&&h.photo);if(h&&h.photo){const u=fotos[h.photo]||'';if($('img').getAttribute('src')!==u)$('img').src=u}
   $('subir').hidden=!G.assets||!G.ready||ph;$('subt').textContent=matchMedia('(hover:hover)').matches?'Arrastrá tu dibujo acá o hacé clic para elegirlo':'Subir tu dibujo, en foto o imagen';
-  if(x)$('links').replaceChildren(...x.l.map(([t,q])=>{const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=q?'https://www.pinterest.com/search/pins/?q='+encodeURIComponent(q):'https://www.pinterest.com/';a.append(t,ic('external-link'));return a}));
+  if(x)$('links').replaceChildren(...x.l.map(([t,q])=>{const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=q.startsWith('https://')?q:q?'https://www.pinterest.com/search/pins/?q='+encodeURIComponent(q):'https://www.pinterest.com/';a.append(t,ic('external-link'));return a}));
   etiqueta($('ptit'),k);rachas();const H=hoyP();$('hoyb').hidden=!H||H[0]===k&&H[1]===p;$('ver').hidden=!ph;
   [...$('pags').children].forEach((b,i)=>{const e=d.done[i];b.hidden=i>=DIAS(k);b.className=(e?'ok ':'')+(e&&e.photo?'con ':'')+(i===p?'on ':'')+(H&&H[0]===k&&H[1]===i?'hoy':'');b.style.backgroundImage=e&&e.photo?`url("${fotos[e.photo]||''}")`:'';b.style.backgroundColor=e&&!e.photo?TOP[idea(k,i).i][1]:'';const ti=e?idea(k,i).i:0;b.replaceChildren(String(i+1),...(e?[ic(TOP[ti][2])]:[]));b.title=e?TOP[ti][0]:'';b.setAttribute('aria-label',`Página ${i+1}${e?', hecha, '+TOP[ti][0]:''}${H&&H[0]===k&&H[1]===i?', hoy':''}`)});
   D.forEach((_,i)=>{const c=porTema(i);{const b=$('est').children[i].children[2];b.style.visibility=count(i)?'':'hidden';barra(b,c,DIAS(i))}if(i===k)barra($('bmes'),c,DIAS(i))});
